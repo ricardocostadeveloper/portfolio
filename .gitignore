@@ -1,0 +1,12 @@
+# Dependências locais (usadas apenas pelos scripts de captura/carrossel)
+node_modules/
+
+# Arquivos gerados localmente
+instagram_post/
+*.log
+
+# Sistema Operacional & Editores
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
