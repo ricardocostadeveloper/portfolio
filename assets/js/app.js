@@ -8,6 +8,150 @@
   "use strict";
 
   // ==========================================================================
+  // GERENCIAMENTO DE TEMA CLARO / ESCURO
+  // ==========================================================================
+  function syncThemeUI() {
+    const isDark = document.documentElement.classList.contains("dark");
+    const iconDesktop = document.getElementById("theme-icon-desktop");
+    const labelDesktop = document.getElementById("theme-label-desktop");
+    const iconMobile = document.getElementById("theme-icon-mobile");
+    const themeMeta = document.getElementById("theme-color-meta");
+
+    if (iconDesktop) {
+      iconDesktop.className = isDark
+        ? "ri-sun-line text-base text-amber-400"
+        : "ri-moon-clear-line text-base text-blue-600";
+    }
+    if (labelDesktop) {
+      labelDesktop.textContent = isDark ? "Claro" : "Escuro";
+    }
+    if (iconMobile) {
+      iconMobile.className = isDark
+        ? "ri-sun-line text-xl text-amber-400"
+        : "ri-moon-clear-line text-xl text-blue-600";
+    }
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isDark ? "#05070d" : "#f8fafc");
+    }
+  }
+
+  window.toggleTheme = function () {
+    const root = document.documentElement;
+    const willBeDark = !root.classList.contains("dark");
+    if (willBeDark) {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+    try {
+      localStorage.setItem("portfolio-theme", willBeDark ? "dark" : "light");
+    } catch (e) {}
+    syncThemeUI();
+  };
+
+  // ==========================================================================
+  // DADOS DA ABA DE SERVIÇOS
+  // ==========================================================================
+  const SERVICES_DATA = {
+    websites: {
+      badge: "Entrega Rápida • 7 a 15 dias",
+      ideal: "Ideal para empresas, profissionais e lançamentos",
+      title: "Criação de Sites Profissionais & Landing Pages",
+      description:
+        "Desenvolvimento de sites modernos com foco em credibilidade, velocidade (Core Web Vitals) e conversão de visitantes em clientes no WhatsApp. Interface exclusiva com suporte a tema claro/escuro e otimização completa para o Google.",
+      deliverables: [
+        "Design exclusivo 100% responsivo (Mobile + Desktop)",
+        "SEO técnico estruturado para ranqueamento no Google",
+        "Integração direta com WhatsApp, formulários e Analytics",
+        "Publicação assistida em domínio próprio com SSL"
+      ],
+      ctaText: "Olá Ricardo! Tenho interesse no serviço de Sites e Landing Pages."
+    },
+    ecommerce: {
+      badge: "Foco em Vendas • Catálogo & Checkout",
+      ideal: "Ideal para lojas físicas, distribuidoras e marcas",
+      title: "E-Commerce & Catálogos Digitais",
+      description:
+        "Lojas virtuais e catálogos de produtos com navegação rápida, filtros inteligentes, carrinho interativo e integração direta com canais de atendimento e pagamento para maximizar suas vendas online.",
+      deliverables: [
+        "Catálogo categorizado com busca dinâmica instantânea",
+        "Carrinho de compras e checkout ou orçamento via WhatsApp",
+        "Painel administrativo para controle de preços e estoque",
+        "Otimização de velocidade e SEO para páginas de produtos"
+      ],
+      ctaText: "Olá Ricardo! Quero um orçamento para E-Commerce / Catálogo Digital."
+    },
+    fullstack: {
+      badge: "Arquitetura Sob Medida • Next.js / Laravel",
+      ideal: "Ideal para startups, SaaS e portais corporativos",
+      title: "Sistemas Web Full Stack & APIs",
+      description:
+        "Construção de aplicações web completas, portais administrativos e APIs REST seguras com Next.js 15, TypeScript, Node.js, NestJS ou Laravel, modelagem em MySQL/PostgreSQL e deploy conteinerizado com Docker.",
+      deliverables: [
+        "Arquitetura tipada em TypeScript e código escalável",
+        "Autenticação segura (JWT HttpOnly / controle de perfis)",
+        "Dashboards gerenciais e geração de relatórios",
+        "Integração com bancos de dados e APIs externas"
+      ],
+      ctaText: "Olá Ricardo! Preciso desenvolver um Sistema Web / API sob medida."
+    },
+    industria: {
+      badge: "Missão Crítica • Tempo Real",
+      ideal: "Ideal para fábricas, linhas SMT e manufatura",
+      title: "Indústria 4.0, Poka-Yoke & IoT",
+      description:
+        "Conexão entre o chão de fábrica e sistemas digitais em tempo real. Integração de microcontroladores ESP32 via WebSockets, painéis Andon, rastreabilidade de qualidade e prevenção de erros operacionais.",
+      deliverables: [
+        "Sistemas Poka-Yoke anti-erro integrados ao processo",
+        "Telemetria de hardware com ESP32 e WebSockets",
+        "Painéis Andon e indicadores OEE em tempo real",
+        "Rastreabilidade completa e relatórios de auditoria"
+      ],
+      ctaText: "Olá Ricardo! Tenho interesse em soluções de Indústria 4.0 e IoT."
+    }
+  };
+
+  window.switchService = function (serviceKey) {
+    const data = SERVICES_DATA[serviceKey];
+    if (!data) return;
+
+    document.querySelectorAll(".service-tab-btn").forEach((btn) => {
+      if (btn.getAttribute("data-service") === serviceKey) {
+        btn.classList.add("active-tab");
+      } else {
+        btn.classList.remove("active-tab");
+      }
+    });
+
+    const badgeEl = document.getElementById("srv-badge");
+    const idealEl = document.getElementById("srv-ideal");
+    const titleEl = document.getElementById("srv-title");
+    const descEl = document.getElementById("srv-desc");
+    const delivEl = document.getElementById("srv-deliverables");
+    const ctaEl = document.getElementById("srv-cta");
+
+    if (badgeEl) badgeEl.innerText = data.badge;
+    if (idealEl) idealEl.innerText = data.ideal;
+    if (titleEl) titleEl.innerText = data.title;
+    if (descEl) descEl.innerText = data.description;
+    if (delivEl) {
+      delivEl.innerHTML = data.deliverables
+        .map(
+          (item) => `
+          <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+            <i class="ri-checkbox-circle-fill text-blue-600 dark:text-cyan-400 mt-0.5"></i>
+            <span>${item}</span>
+          </div>
+        `
+        )
+        .join("");
+    }
+    if (ctaEl) {
+      ctaEl.href = "https://wa.me/5592988141813?text=" + encodeURIComponent(data.ctaText);
+    }
+  };
+
+  // ==========================================================================
   // DADOS DE EXPERIÊNCIA PROFISSIONAL
   // ==========================================================================
   const EXPERIENCES = {
@@ -16,24 +160,24 @@
       company: "Visteon Amazonas",
       period: "Set 2021 – Atual (Manaus, AM)",
       description: `
-        <p class="text-slate-300 leading-relaxed mb-4">
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
           Atuação de ponta a ponta no ecossistema industrial da multinacional Visteon com foco em Indústria 4.0, automação de chão de fábrica e sistemas de missão crítica:
         </p>
-        <ul class="space-y-3 text-slate-300">
+        <ul class="space-y-3 text-slate-600 dark:text-slate-300">
           <li class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold mt-1">▹</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
             <span><strong>Sistema Poka-Yoke (PPCS):</strong> Arquitetura de solução com Laravel e Vue.js integrada em tempo real via WebSockets a microcontroladores ESP32 para validação à prova de falhas no processo de serigrafia SMT (fabricação de placas PCB automotivas).</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold mt-1">▹</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
             <span><strong>Sistema Andon:</strong> Gestão visual e telemetria de linhas de montagem, controle de ordens de serviço de manutenção e métricas de OEE em tempo real.</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold mt-1">▹</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
             <span><strong>ASTRO:</strong> Plataforma para controle analítico de falhas e histórico de ocorrências industriais (troubles).</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold mt-1">▹</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
             <span><strong>Aplicações Modernas:</strong> Desenvolvimento de interfaces performáticas com Next.js 15 e TypeScript, Prisma ORM, Docker e relatórios analíticos de alta performance.</span>
           </li>
         </ul>
@@ -45,20 +189,20 @@
       company: "Tech Serviços de Automação LTDA",
       period: "2024 – Atual (Manaus, AM)",
       description: `
-        <p class="text-slate-300 leading-relaxed mb-4">
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
           Concepção, arquitetura e entrega da plataforma completa de e-commerce e catálogo de automação industrial (techautomacaobrasil.com.br):
         </p>
-        <ul class="space-y-3 text-slate-300">
+        <ul class="space-y-3 text-slate-600 dark:text-slate-300">
           <li class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold mt-1">▹</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
             <span><strong>Plataforma E-Commerce em Produção:</strong> Catálogo categorizado completo para componentes de automação industrial, sensores, elétrica, pneumática e residencial.</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold mt-1">▹</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
             <span><strong>Fluxo de Pedidos & Checkout:</strong> Gestão de carrinho, cadastro seguro de usuários e integração direta de comunicação com canais de venda e atendimento WhatsApp.</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold mt-1">▹</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
             <span><strong>Performance & SEO:</strong> Plataforma otimizada para alta velocidade, indexação nos motores de busca e operação com alta disponibilidade.</span>
           </li>
         </ul>
@@ -70,20 +214,20 @@
       company: "SEMAD - Secretaria Municipal de Administração",
       period: "Jan 2018 – Ago 2021 (3 anos e 8 meses)",
       description: `
-        <p class="text-slate-300 leading-relaxed mb-4">
+        <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
           Desenvolvimento e sustentação de sistemas governamentais críticos para a administração pública municipal de Manaus:
         </p>
-        <ul class="space-y-3 text-slate-300">
+        <ul class="space-y-3 text-slate-600 dark:text-slate-300">
           <li class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold mt-1">▹</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
             <span><strong>Portal dos Estagiários da Prefeitura:</strong> Concepção e implantação do portal centralizador do programa municipal de estágios, conectando centenas de estudantes, secretarias e supervisores.</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold mt-1">▹</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
             <span><strong>Modernização de Legados:</strong> Migração e refatoração de sistemas legados em PHP/Thupan/Twig para ecossistemas modernos com React.js, Vue.js e Laravel.</span>
           </li>
           <li class="flex items-start gap-2">
-            <span class="text-cyan-400 font-bold mt-1">▹</span>
+            <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
             <span><strong>Sistemas Críticos:</strong> Manutenção evolutiva e corretiva em sistemas de patrimônio, estoque, portal da transparência e ponto eletrônico da prefeitura.</span>
           </li>
         </ul>
@@ -156,21 +300,6 @@
       link: "https://github.com/ricardocostadeveloper",
       linkLabel: "Ver Perfil no GitHub"
     },
-    astro: {
-      title: "ASTRO Trouble Tracking System",
-      subtitle: "Rastreabilidade Analítica de Ocorrências Fabris e Qualidade",
-      tag: "Auditoria & Qualidade",
-      problem: "Registro disperso e manual de falhas e trocas de componentes, gerando perda de histórico analítico para as equipes de engenharia de processos e qualidade.",
-      solution: "Plataforma corporativa ágil para operadores e engenheiros realizarem inputs de troubles operacionais com categorização rápida e geração de gráficos de pareto e relatórios históricos de confiabilidade.",
-      metrics: [
-        { label: "Rastreabilidade", value: "100% dos Inputs Gravados" },
-        { label: "Análise", value: "Geração Automática de Relatórios" },
-        { label: "Qualidade", value: "Suporte a Metodologias Lean" }
-      ],
-      stack: ["Indústria 4.0", "Laravel", "Vue.js", "MySQL", "Auditoria", "Gestão da Qualidade"],
-      link: "https://github.com/Visteon-Manaus",
-      linkLabel: "Ver Organização Visteon GitHub"
-    },
     semad: {
       title: "Portal dos Estagiários da Prefeitura de Manaus",
       subtitle: "Centralização Governamental Municipal na SEMAD",
@@ -212,13 +341,12 @@
   };
 
   // ==========================================================================
-  // FUNÇÃO DE MUDANÇA DE ABAS DE EXPERIÊNCIA (100% BLINDADA)
+  // FUNÇÃO DE MUDANÇA DE ABAS DE EXPERIÊNCIA
   // ==========================================================================
   window.switchExperience = function (companyKey) {
     const data = EXPERIENCES[companyKey];
     if (!data) return;
 
-    // Atualiza botões das abas
     document.querySelectorAll(".company-tab-btn").forEach((btn) => {
       if (btn.getAttribute("data-company") === companyKey) {
         btn.classList.add("active-tab");
@@ -227,7 +355,6 @@
       }
     });
 
-    // Atualiza painel de conteúdo
     const titleEl = document.getElementById("exp-title");
     const compEl = document.getElementById("exp-company");
     const dateEl = document.getElementById("exp-date");
@@ -241,13 +368,13 @@
 
     if (techEl) {
       techEl.innerHTML = data.techs
-        .map((t) => `<span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">${t}</span>`)
+        .map((t) => `<span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">${t}</span>`)
         .join("");
     }
   };
 
   // ==========================================================================
-  // FILTRAGEM DE PROJETOS POR CATEGORIA
+  // FILTRAGEM DE PROJETOS / VITRINE VISUAL DE SITES
   // ==========================================================================
   window.filterProjects = function (filterKey, btnEl) {
     document.querySelectorAll(".filter-pill-btn").forEach((btn) => btn.classList.remove("active-pill"));
@@ -255,7 +382,7 @@
 
     document.querySelectorAll(".project-card-item").forEach((card) => {
       const cat = card.getAttribute("data-category") || "";
-      if (filterKey === "all" || cat.includes(filterKey)) {
+      if (filterKey === "all" || cat.split(" ").includes(filterKey)) {
         card.style.display = "flex";
       } else {
         card.style.display = "none";
@@ -273,39 +400,39 @@
     if (!data || !modal || !content) return;
 
     content.innerHTML = `
-      <div class="mb-6">
-        <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-cyan-400 bg-cyan-950/40 border border-cyan-800/50 rounded-full mb-2">
+      <div class="mb-6 pr-8">
+        <span class="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-blue-700 dark:text-cyan-400 bg-blue-50 dark:bg-cyan-950/40 border border-blue-200 dark:border-cyan-800/50 rounded-full mb-2">
           ${data.tag}
         </span>
-        <h2 class="text-2xl md:text-3xl font-extrabold text-white mb-1">${data.title}</h2>
-        <p class="text-slate-400 text-sm md:text-base">${data.subtitle}</p>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-1">${data.title}</h2>
+        <p class="text-slate-500 dark:text-slate-400 text-sm md:text-base">${data.subtitle}</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
-          <h4 class="text-cyan-400 font-bold text-sm uppercase tracking-wide mb-2 flex items-center gap-2">
+        <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+          <h4 class="text-blue-600 dark:text-cyan-400 font-bold text-sm uppercase tracking-wide mb-2 flex items-center gap-2">
             <i class="ri-error-warning-line text-base"></i>
             <span>01. O Desafio</span>
           </h4>
-          <p class="text-slate-300 text-sm leading-relaxed">${data.problem}</p>
+          <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">${data.problem}</p>
         </div>
 
-        <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
-          <h4 class="text-cyan-400 font-bold text-sm uppercase tracking-wide mb-2 flex items-center gap-2">
+        <div class="bg-slate-50 dark:bg-slate-900/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
+          <h4 class="text-blue-600 dark:text-cyan-400 font-bold text-sm uppercase tracking-wide mb-2 flex items-center gap-2">
             <i class="ri-tools-line text-base"></i>
             <span>02. Solução de Engenharia</span>
           </h4>
-          <p class="text-slate-300 text-sm leading-relaxed">${data.solution}</p>
+          <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">${data.solution}</p>
         </div>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-900/40 rounded-xl border border-slate-800 mb-6 text-center">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 p-4 bg-slate-50 dark:bg-slate-900/40 rounded-xl border border-slate-200 dark:border-slate-800 mb-6 text-center">
         ${data.metrics
           .map(
             (m) => `
           <div>
-            <span class="block text-lg md:text-xl font-bold text-cyan-400">${m.value}</span>
-            <span class="text-xs text-slate-400">${m.label}</span>
+            <span class="block text-lg md:text-xl font-bold text-blue-600 dark:text-cyan-400">${m.value}</span>
+            <span class="text-xs text-slate-500 dark:text-slate-400">${m.label}</span>
           </div>
         `
           )
@@ -313,15 +440,15 @@
       </div>
 
       <div class="mb-6">
-        <h5 class="text-xs uppercase tracking-wider text-slate-400 font-bold mb-2">Stack Tecnológica:</h5>
+        <h5 class="text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold mb-2">Stack Tecnológica:</h5>
         <div class="flex flex-wrap gap-2">
           ${data.stack
-            .map((t) => `<span class="px-2.5 py-1 text-xs font-medium rounded-full bg-slate-800 border border-slate-700 text-slate-200">${t}</span>`)
+            .map((t) => `<span class="px-2.5 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200">${t}</span>`)
             .join("")}
         </div>
       </div>
 
-      <div class="flex justify-end pt-4 border-t border-slate-800">
+      <div class="flex justify-end pt-4 border-t border-slate-200 dark:border-slate-800">
         <a href="${data.link}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-2.5 bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold rounded-full shadow-lg shadow-blue-600/30 transition">
           <span>${data.linkLabel}</span>
           <i class="ri-external-link-line"></i>
@@ -364,6 +491,13 @@
   // INICIALIZAÇÃO GERAL NO CARREGAMENTO DA PÁGINA
   // ==========================================================================
   document.addEventListener("DOMContentLoaded", function () {
+    // 0. Sincronizar UI do Tema e Filtro Inicial de Sites
+    syncThemeUI();
+    const initialFilterBtn = document.querySelector(".filter-pill-btn.active-pill");
+    if (initialFilterBtn) {
+      window.filterProjects("sites", initialFilterBtn);
+    }
+
     // 1. Menu Mobile Toggle
     const mobileBtn = document.getElementById("mobile-toggle-btn");
     const mobileMenu = document.getElementById("mobile-nav-drawer");
@@ -385,6 +519,7 @@
       function () {
         if (!progressBar) return;
         const total = document.documentElement.scrollHeight - window.innerHeight;
+        if (total <= 0) return;
         const current = window.scrollY;
         progressBar.style.width = (current / total) * 100 + "%";
       },
@@ -402,7 +537,7 @@
         techBox.innerHTML = desc;
       });
       card.addEventListener("mouseleave", function () {
-        techBox.innerHTML = "*Passe o cursor ou toque em qualquer tecnologia para ver os detalhes de arquitetura*";
+        techBox.innerHTML = "*Passe o cursor ou toque em qualquer tecnologia abaixo para ver os detalhes de arquitetura*";
       });
       card.addEventListener("click", function () {
         techBox.innerHTML = desc;
@@ -447,6 +582,7 @@
 
       function renderCanvas() {
         ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.classList.contains("dark");
 
         for (let i = 0; i < particles.length; i++) {
           const p = particles[i];
@@ -460,7 +596,7 @@
             const dx = mouse.x - p.x;
             const dy = mouse.y - p.y;
             const dist = Math.sqrt(dx * dx + dy * dy);
-            if (dist < mouse.radius) {
+            if (dist < mouse.radius && dist > 0) {
               const force = (mouse.radius - dist) / mouse.radius;
               p.x -= (dx / dist) * force * 1.2;
               p.y -= (dy / dist) * force * 1.2;
@@ -470,9 +606,11 @@
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
           ctx.fillStyle = p.color;
+          ctx.globalAlpha = isDark ? 0.9 : 0.45;
           ctx.fill();
         }
 
+        ctx.globalAlpha = 1;
         for (let i = 0; i < particles.length; i++) {
           for (let j = i + 1; j < particles.length; j++) {
             const p1 = particles[i];
@@ -485,7 +623,9 @@
               ctx.beginPath();
               ctx.moveTo(p1.x, p1.y);
               ctx.lineTo(p2.x, p2.y);
-              ctx.strokeStyle = "rgba(59, 130, 246, " + (1 - dist / 100) * 0.4 + ")";
+              ctx.strokeStyle = isDark
+                ? "rgba(59, 130, 246, " + (1 - dist / 100) * 0.4 + ")"
+                : "rgba(37, 99, 235, " + (1 - dist / 100) * 0.22 + ")";
               ctx.lineWidth = 0.6;
               ctx.stroke();
             }
@@ -517,10 +657,12 @@
 
     if (termInput && termBody && termForm) {
       const COMMANDS = {
-        help: "Comandos: <span class='text-cyan-400 font-bold'>about</span>, <span class='text-cyan-400 font-bold'>skills</span>, <span class='text-cyan-400 font-bold'>projects</span>, <span class='text-cyan-400 font-bold'>contact</span>, <span class='text-cyan-400 font-bold'>clear</span>",
-        about: "<strong>Ricardo Cunha Costa</strong>: Engenheiro da Computação (FUCAPI) + Gestão da Qualidade (Martha Falcão). +8 anos unindo Indústria 4.0, IoT e Fullstack.",
+        help: "Comandos: <span class='text-cyan-400 font-bold'>sites</span>, <span class='text-cyan-400 font-bold'>packages</span>, <span class='text-cyan-400 font-bold'>about</span>, <span class='text-cyan-400 font-bold'>skills</span>, <span class='text-cyan-400 font-bold'>projects</span>, <span class='text-cyan-400 font-bold'>contact</span>, <span class='text-cyan-400 font-bold'>clear</span>",
+        sites: "Vitrine Web: Tech Automação Brasil (techautomacaobrasil.com.br) | Álbum Digital Next.js 15 | Portal SEMAD | Landing Pages de Alta Conversão.",
+        packages: "Landing Page: R$ 1.200 | Site Institucional Completo: R$ 2.400 | E-Commerce & Sistema Sob Medida: a partir de R$ 4.500.",
+        about: "<strong>Ricardo Cunha Costa</strong>: Engenheiro da Computação (FUCAPI) + Gestão da Qualidade (Martha Falcão). +8 anos unindo Sites, Fullstack e Indústria 4.0.",
         skills: "Next.js 15, TypeScript, React, Vue, Node.js, NestJS, Laravel, ESP32, WebSockets, Prisma, Docker, MySQL, PostgreSQL.",
-        projects: "1. Tech Automação (E-Commerce) | 2. PPCS Poka-Yoke ESP32 | 3. Andon | 4. Álbum Next.js 15 | 5. ASTRO | 6. SEMAD Portal",
+        projects: "1. Tech Automação (E-Commerce) | 2. Álbum Next.js 15 | 3. SEMAD Portal | 4. Landing Pages | 5. PPCS Poka-Yoke | 6. Andon",
         contact: "WhatsApp: (92) 98814-1813 | E-mail: ricardocunhacosta@gmail.com | LinkedIn: ricardo-cunha-costa | GitHub: ricardocostadeveloper",
         clear: "CLEAR"
       };
@@ -543,15 +685,6 @@
         termBody.appendChild(line);
         termBody.scrollTop = termBody.scrollHeight;
       });
-    }
-
-    // 7. Renderiza ícones Lucide com segurança total
-    if (window.lucide && typeof window.lucide.createIcons === "function") {
-      try {
-        window.lucide.createIcons();
-      } catch (err) {
-        console.warn("Lucide fallback:", err);
-      }
     }
   });
 })();

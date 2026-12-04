@@ -6,23 +6,23 @@
     <meta name="author" content="Ricardo Cunha Costa" />
     <meta
       name="description"
-      content="Ricardo Cunha Costa — Engenheiro de Software Full Stack e Engenheiro da Computação com +8 anos de experiência unindo Indústria 4.0, IoT (ESP32), Next.js 15, Node.js, Laravel e Sistemas Críticos."
+      content="Ricardo Cunha Costa — Engenheiro de Software Full Stack, Criação de Sites Profissionais, E-Commerce, Next.js 15, Node.js, Laravel e Indústria 4.0."
     />
     <meta
       name="keywords"
-      content="Ricardo Costa, Ricardo Cunha Costa, Engenheiro de Software, Full Stack Developer, Indústria 4.0, IoT, ESP32, Next.js 15, TypeScript, Laravel, Vue.js, Node.js, Manaus, Visteon, SEMAD, Tech Automação"
+      content="Ricardo Costa, Ricardo Cunha Costa, Criação de Sites, Engenheiro de Software, Full Stack Developer, Indústria 4.0, IoT, ESP32, Next.js 15, TypeScript, Laravel, Vue.js, Node.js, Manaus"
     />
-    <meta name="theme-color" content="#05070d" />
+    <meta id="theme-color-meta" name="theme-color" content="#05070d" />
     <meta name="copyright" content="Ricardo Cunha Costa 2026" />
     <meta http-equiv="content-language" content="pt-br" />
 
     <!-- Open Graph / Redes Sociais -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://ricardo-costa-portfolio.vercel.app/" />
-    <meta property="og:title" content="Ricardo Cunha Costa // Engenheiro de Software Full Stack & Indústria 4.0" />
+    <meta property="og:title" content="Ricardo Cunha Costa // Sites Profissionais, Full Stack & Indústria 4.0" />
     <meta
       property="og:description"
-      content="+8 anos de experiência unindo Engenharia da Computação, IoT em Chão de Fábrica e Desenvolvimento Web Moderno (Next.js 15, Node.js, Laravel, Docker e WebSockets)."
+      content="+8 anos criando sites de alta conversão, plataformas Full Stack (Next.js 15, Node.js, Laravel) e automação IoT."
     />
     <meta property="og:image" content="assets/image/preview.png" />
 
@@ -30,6 +30,24 @@
     <link rel="shortcut icon" href="assets/image/cubo.png" type="image/x-icon" />
     <link rel="icon" href="assets/image/cubo.png" />
     <link rel="apple-touch-icon" href="assets/image/cubo.png" />
+
+    <!-- Inicialização Imediata de Tema (Evita Flash Visual) -->
+    <script>
+      (function () {
+        try {
+          var savedTheme = localStorage.getItem("portfolio-theme");
+          var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+          var theme = savedTheme || (prefersDark ? "dark" : "dark");
+          if (theme === "light") {
+            document.documentElement.classList.remove("dark");
+            var meta = document.getElementById("theme-color-meta");
+            if (meta) meta.setAttribute("content", "#f8fafc");
+          } else {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -68,10 +86,10 @@
     <!-- Estilos Complementares & Animações -->
     <link rel="stylesheet" href="assets/css/style.css" />
 
-    <title>Ricardo Cunha Costa // Engenheiro de Software Full Stack & Indústria 4.0</title>
+    <title>Ricardo Cunha Costa // Sites Profissionais, Full Stack & Indústria 4.0</title>
   </head>
 
-  <body class="bg-[#05070d] text-slate-100 font-sans selection:bg-blue-600 selection:text-white relative">
+  <body class="bg-slate-50 dark:bg-[#05070d] text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-600 selection:text-white relative transition-colors duration-300">
     <!-- Barra de Progresso no Scroll -->
     <div id="scroll-progress-bar"></div>
 
@@ -83,67 +101,80 @@
     </div>
 
     <!-- HEADER & NAVEGAÇÃO -->
-    <header class="fixed top-0 left-0 w-full z-50 bg-[#05070d]/85 backdrop-blur-xl border-b border-white/10 transition-all">
+    <header class="fixed top-0 left-0 w-full z-50 bg-white/85 dark:bg-[#05070d]/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 transition-colors duration-300">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-20">
           <!-- Logo de Destaque -->
           <a href="#s-home" class="flex items-center gap-3.5 group">
-            <div class="relative w-10 h-10 flex items-center justify-center bg-blue-950/40 border border-blue-500/30 rounded-xl shadow-lg shadow-blue-500/20 group-hover:border-cyan-400/50 transition">
+            <div class="relative w-10 h-10 flex items-center justify-center bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-500/30 rounded-xl shadow-sm dark:shadow-lg dark:shadow-blue-500/20 group-hover:border-cyan-500 dark:group-hover:border-cyan-400/50 transition">
               <img
                 src="assets/image/cubo.png"
                 alt="Logo Ícone Ricardo Costa"
-                class="w-7 h-7 object-contain drop-shadow-[0_0_8px_rgba(59,130,246,0.8)]"
+                class="w-7 h-7 object-contain drop-shadow-[0_0_8px_rgba(59,130,246,0.55)]"
               />
             </div>
             <div class="flex flex-col">
-              <span class="text-lg md:text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5">
-                RICARDO <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">COSTA</span>
+              <span class="text-lg md:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+                RICARDO <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400">COSTA</span>
               </span>
-              <span class="text-[10px] tracking-widest font-mono text-cyan-400 font-semibold uppercase">
-                Full Stack & IoT Engineer
+              <span class="text-[10px] tracking-widest font-mono text-cyan-700 dark:text-cyan-400 font-semibold uppercase">
+                Full Stack & Web Studio
               </span>
             </div>
           </a>
 
-          <!-- Status Badge (Disponibilidade) -->
-          <div class="hidden lg:inline-flex items-center gap-2 px-3 py-1 bg-emerald-950/30 border border-emerald-500/30 rounded-full text-xs font-semibold text-emerald-400">
-            <span class="relative flex h-2 w-2">
-              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-            </span>
-            Disponível para novos desafios
-          </div>
-
           <!-- Links de Navegação Desktop -->
-          <nav class="hidden md:flex items-center gap-7">
-            <a href="#s-home" class="text-sm font-medium text-slate-300 hover:text-white transition">Início</a>
-            <a href="#s-about" class="text-sm font-medium text-slate-300 hover:text-white transition">Sobre</a>
-            <a href="#s-experience" class="text-sm font-medium text-slate-300 hover:text-white transition">Experiência</a>
-            <a href="#s-projects" class="text-sm font-medium text-slate-300 hover:text-white transition">Projetos</a>
-            <a href="#s-skills" class="text-sm font-medium text-slate-300 hover:text-white transition">Tecnologias</a>
-            <a href="#s-services" class="text-sm font-medium text-slate-300 hover:text-white transition">Serviços</a>
-            <a href="#s-contact" class="text-sm font-medium text-slate-300 hover:text-white transition">Contato</a>
+          <nav class="hidden lg:flex items-center gap-6">
+            <a href="#s-home" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition">Início</a>
+            <a href="#s-projects" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition">Sites & Projetos</a>
+            <a href="#s-services" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition">Serviços</a>
+            <a href="#s-packages" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition">Pacotes</a>
+            <a href="#s-testimonials" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition">Feedback</a>
+            <a href="#s-about" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition">Quem Somos</a>
+            <a href="#s-contact" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white transition">Contato</a>
           </nav>
 
-          <!-- Ação Direta WhatsApp (Apenas 1 Botão Limpo) -->
+          <!-- Ações Diretas: Seletor de Tema + WhatsApp -->
           <div class="hidden sm:flex items-center gap-3">
+            <button
+              id="theme-toggle-btn"
+              type="button"
+              onclick="toggleTheme()"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-700/80 text-slate-700 dark:text-slate-200 hover:border-blue-500/50 hover:text-blue-600 dark:hover:text-cyan-400 text-xs font-semibold transition cursor-pointer"
+              aria-label="Alternar tema claro ou escuro"
+              title="Alternar tema Claro / Escuro"
+            >
+              <i id="theme-icon-desktop" class="ri-sun-line text-base text-amber-500 dark:text-amber-400"></i>
+              <span id="theme-label-desktop" class="hidden xl:inline">Claro</span>
+            </button>
+
             <a
               href="https://wa.me/5592988141813"
               target="_blank"
               rel="noopener"
-              class="inline-flex items-center gap-2 px-5 py-2 text-sm font-bold rounded-full bg-emerald-500 hover:bg-emerald-400 text-white shadow-lg shadow-emerald-500/25 transition transform hover:-translate-y-0.5"
+              class="inline-flex items-center gap-2 px-5 py-2 text-sm font-bold rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-lg shadow-emerald-600/25 transition transform hover:-translate-y-0.5"
             >
               <i class="ri-whatsapp-line text-lg"></i>
-              <span>Fale no WhatsApp</span>
+              <span>WhatsApp</span>
             </a>
           </div>
 
-          <!-- Botão Hamburger Mobile -->
-          <div class="flex md:hidden">
+          <!-- Controles Mobile: Tema + Hamburger -->
+          <div class="flex lg:hidden items-center gap-2">
+            <button
+              id="mobile-theme-toggle-btn"
+              type="button"
+              onclick="toggleTheme()"
+              class="p-2 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200"
+              aria-label="Alternar tema"
+            >
+              <i id="theme-icon-mobile" class="ri-sun-line text-xl text-amber-500 dark:text-amber-400"></i>
+            </button>
+
             <button
               id="mobile-toggle-btn"
               type="button"
-              class="p-2 rounded-lg text-slate-400 hover:text-white focus:outline-none"
+              class="p-2 rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white focus:outline-none"
               aria-label="Abrir Menu"
             >
               <i class="ri-menu-4-line text-2xl"></i>
@@ -153,20 +184,21 @@
       </div>
 
       <!-- Drawer de Navegação Mobile -->
-      <div id="mobile-nav-drawer" class="hidden md:hidden bg-[#0a0e1a]/95 border-b border-white/10 px-4 pt-2 pb-6 space-y-3">
-        <a href="#s-home" class="block text-slate-300 hover:text-white py-1.5 font-medium">Início</a>
-        <a href="#s-about" class="block text-slate-300 hover:text-white py-1.5 font-medium">Sobre</a>
-        <a href="#s-experience" class="block text-slate-300 hover:text-white py-1.5 font-medium">Experiência</a>
-        <a href="#s-projects" class="block text-slate-300 hover:text-white py-1.5 font-medium">Projetos</a>
-        <a href="#s-skills" class="block text-slate-300 hover:text-white py-1.5 font-medium">Tecnologias</a>
-        <a href="#s-services" class="block text-slate-300 hover:text-white py-1.5 font-medium">Serviços</a>
-        <a href="#s-contact" class="block text-slate-300 hover:text-white py-1.5 font-medium">Contato</a>
+      <div id="mobile-nav-drawer" class="hidden lg:hidden bg-white/95 dark:bg-[#0a0e1a]/95 border-b border-slate-200 dark:border-white/10 px-4 pt-2 pb-6 space-y-2.5 backdrop-blur-xl">
+        <a href="#s-home" class="block text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white py-1.5 font-medium">Início</a>
+        <a href="#s-projects" class="block text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white py-1.5 font-medium">Sites & Projetos</a>
+        <a href="#s-services" class="block text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white py-1.5 font-medium">Serviços</a>
+        <a href="#s-packages" class="block text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white py-1.5 font-medium">Pacotes & Valores</a>
+        <a href="#s-testimonials" class="block text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white py-1.5 font-medium">Feedback dos Clientes</a>
+        <a href="#s-experience" class="block text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white py-1.5 font-medium">Experiência</a>
+        <a href="#s-about" class="block text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white py-1.5 font-medium">Quem Somos</a>
+        <a href="#s-contact" class="block text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white py-1.5 font-medium">Contato</a>
         <div class="pt-3">
           <a
             href="https://wa.me/5592988141813"
             target="_blank"
             rel="noopener"
-            class="flex items-center justify-center gap-2 py-2.5 bg-emerald-500 text-white font-bold rounded-full shadow-md"
+            class="flex items-center justify-center gap-2 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-full shadow-md"
           >
             <i class="ri-whatsapp-line text-lg"></i>
             <span>Fale Comigo no WhatsApp</span>
@@ -176,8 +208,8 @@
     </header>
 
     <main class="relative z-10">
-      <!-- HERO SECTION COM CANVAS E TERMINAL INTERATIVO -->
-      <section id="s-home" class="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden min-h-[90vh] flex items-center">
+      <!-- 1. HERO SECTION COM CANVAS E TERMINAL INTERATIVO -->
+      <section id="s-home" class="relative pt-36 pb-20 md:pt-44 md:pb-28 overflow-hidden min-h-[88vh] flex items-center">
         <!-- Canvas Interativo de Nós de Rede e IoT -->
         <canvas id="hero-canvas-el" class="absolute top-0 left-0 w-full h-full pointer-events-none z-0"></canvas>
 
@@ -185,17 +217,17 @@
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             <!-- Coluna Esquerda: Apresentação & Métricas -->
             <div class="lg:col-span-7 flex flex-col items-start">
-              <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-950/40 border border-blue-500/30 rounded-full text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-6">
-                <i class="ri-flashlight-fill text-cyan-400 text-sm"></i>
-                <span>Engenheiro de Software Full Stack & Indústria 4.0</span>
+              <div class="inline-flex items-center gap-2 px-4 py-1.5 bg-blue-50 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-500/30 rounded-full text-xs font-semibold text-blue-700 dark:text-cyan-400 uppercase tracking-wide mb-6">
+                <i class="ri-flashlight-fill text-blue-600 dark:text-cyan-400 text-sm"></i>
+                <span>Sites de Alta Conversão • Full Stack & Indústria 4.0</span>
               </div>
 
-              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-tight mb-6">
-                Soluções de Alta Performance do <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-400 to-indigo-400">Chão de Fábrica</span> à Nuvem.
+              <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight mb-6">
+                Soluções Digitais de Alta Performance do <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-600 to-indigo-600 dark:from-blue-400 dark:via-cyan-400 dark:to-indigo-400">Chão de Fábrica</span> à Web.
               </h1>
 
-              <p class="text-lg md:text-xl text-slate-300 leading-relaxed max-w-2xl mb-8">
-                Mais de 8 anos unindo <strong>Engenharia da Computação</strong>, <strong>Gestão da Qualidade</strong> e <strong>Desenvolvimento Moderno</strong> (Next.js 15, Node.js, Laravel, Docker e automação IoT com ESP32 em tempo real).
+              <p class="text-lg md:text-xl text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mb-8">
+                Mais de 8 anos projetando <strong>sites profissionais</strong>, <strong>e-commerces</strong>, <strong>sistemas web sob medida</strong> (Next.js 15, Node.js, Laravel) e soluções de <strong>automação IoT em tempo real</strong>.
               </p>
 
               <!-- Ações Principais -->
@@ -204,28 +236,26 @@
                   href="#s-projects"
                   class="inline-flex items-center justify-center gap-2 px-7 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-full shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5"
                 >
-                  <i class="ri-folder-open-line text-lg"></i>
-                  <span>Explorar Projetos Reais</span>
+                  <i class="ri-window-line text-lg"></i>
+                  <span>Ver Sites Realizados</span>
                   <i class="ri-arrow-right-line"></i>
                 </a>
 
                 <a
-                  href="https://wa.me/5592988141813"
-                  target="_blank"
-                  rel="noopener"
+                  href="#s-packages"
                   class="inline-flex items-center justify-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-full shadow-lg shadow-emerald-600/25 transition transform hover:-translate-y-0.5"
                 >
-                  <i class="ri-whatsapp-line text-lg"></i>
-                  <span>WhatsApp Direto</span>
+                  <i class="ri-price-tag-3-line text-lg"></i>
+                  <span>Pacotes e Valores</span>
                 </a>
 
                 <a
                   href="https://www.linkedin.com/in/ricardo-cunha-costa/"
                   target="_blank"
                   rel="noopener"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700/60 rounded-full font-semibold transition"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/60 rounded-full font-semibold transition shadow-sm"
                 >
-                  <i class="ri-linkedin-box-line text-lg text-blue-400"></i>
+                  <i class="ri-linkedin-box-line text-lg text-blue-600 dark:text-blue-400"></i>
                   <span>LinkedIn</span>
                 </a>
 
@@ -233,83 +263,83 @@
                   href="https://github.com/ricardocostadeveloper"
                   target="_blank"
                   rel="noopener"
-                  class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-slate-900/80 hover:bg-slate-800 text-slate-200 border border-slate-700/60 rounded-full font-semibold transition"
+                  class="inline-flex items-center justify-center gap-2 px-5 py-3 bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/60 rounded-full font-semibold transition shadow-sm"
                 >
-                  <i class="ri-github-line text-lg text-slate-300"></i>
+                  <i class="ri-github-line text-lg text-slate-700 dark:text-slate-300"></i>
                   <span>GitHub</span>
                 </a>
               </div>
 
               <!-- Grid de Métricas (KPIs) -->
-              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full pt-8 border-t border-slate-800">
-                <div class="p-4 bg-slate-900/60 border border-slate-800 rounded-2xl">
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full pt-8 border-t border-slate-200 dark:border-slate-800">
+                <div class="p-4 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm dark:shadow-none">
                   <div class="flex items-center gap-2 mb-1">
-                    <i class="ri-time-line text-blue-400 text-xl"></i>
-                    <span class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-300">+8 Anos</span>
+                    <i class="ri-time-line text-blue-600 dark:text-blue-400 text-xl"></i>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-blue-600 dark:from-white dark:to-blue-300">+8 Anos</span>
                   </div>
-                  <div class="text-xs text-slate-400 mt-1">Experiência corporativa e industrial</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Experiência corporativa e web</div>
                 </div>
 
-                <div class="p-4 bg-slate-900/60 border border-slate-800 rounded-2xl">
+                <div class="p-4 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm dark:shadow-none">
                   <div class="flex items-center gap-2 mb-1">
-                    <i class="ri-apps-2-line text-cyan-400 text-xl"></i>
-                    <span class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-blue-300">+15 Sistemas</span>
+                    <i class="ri-apps-2-line text-cyan-600 dark:text-cyan-400 text-xl"></i>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-cyan-600 dark:from-white dark:to-blue-300">+15 Sites</span>
                   </div>
-                  <div class="text-xs text-slate-400 mt-1">Em produção na indústria e governo</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Sites e sistemas em produção</div>
                 </div>
 
-                <div class="p-4 bg-slate-900/60 border border-slate-800 rounded-2xl">
+                <div class="p-4 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm dark:shadow-none">
                   <div class="flex items-center gap-2 mb-1">
-                    <i class="ri-cpu-line text-cyan-400 text-xl"></i>
-                    <span class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-cyan-300">IoT & ESP32</span>
+                    <i class="ri-speed-up-line text-cyan-600 dark:text-cyan-400 text-xl"></i>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-cyan-600 dark:from-white dark:to-cyan-300">99+ SEO</span>
                   </div>
-                  <div class="text-xs text-slate-400 mt-1">Tempo real via WebSockets</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Performance & Core Web Vitals</div>
                 </div>
 
-                <div class="p-4 bg-slate-900/60 border border-slate-800 rounded-2xl">
+                <div class="p-4 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm dark:shadow-none">
                   <div class="flex items-center gap-2 mb-1">
-                    <i class="ri-graduation-cap-line text-emerald-400 text-xl"></i>
-                    <span class="text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-white to-emerald-300">Eng. + Gestão</span>
+                    <i class="ri-shield-check-line text-emerald-600 dark:text-emerald-400 text-xl"></i>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-slate-900 to-emerald-600 dark:from-white dark:to-emerald-300">Eng. + QA</span>
                   </div>
-                  <div class="text-xs text-slate-400 mt-1">Qualidade e prevenção Poka-Yoke</div>
+                  <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">Qualidade e código escalável</div>
                 </div>
               </div>
             </div>
 
             <!-- Coluna Direita: Terminal Interativo -->
             <div class="lg:col-span-5">
-              <div class="bg-[#0b101c]/90 border border-blue-500/20 rounded-2xl overflow-hidden shadow-2xl shadow-blue-500/10 backdrop-blur-xl">
+              <div class="bg-[#0b101c] border border-slate-300 dark:border-blue-500/20 rounded-2xl overflow-hidden shadow-2xl shadow-slate-900/20 dark:shadow-blue-500/10 backdrop-blur-xl">
                 <!-- Barra de Título do Terminal -->
-                <div class="bg-slate-900/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
                   <div class="flex items-center gap-2">
                     <span class="w-3 h-3 rounded-full bg-red-500 inline-block"></span>
                     <span class="w-3 h-3 rounded-full bg-yellow-500 inline-block"></span>
                     <span class="w-3 h-3 rounded-full bg-green-500 inline-block"></span>
                   </div>
-                  <span class="text-xs font-mono text-slate-400">ricardo@visteon-mesh:~</span>
+                  <span class="text-xs font-mono text-slate-400">ricardo@web-studio:~</span>
                   <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-400 border border-emerald-800/40">ONLINE</span>
                 </div>
 
                 <!-- Corpo do Terminal -->
                 <div id="cli-output" class="p-4 font-mono text-xs text-slate-300 h-64 overflow-y-auto space-y-2">
                   <div>
-                    <span class="text-emerald-400 font-bold">System initialized:</span> Ricardo Cunha Costa Profile v2.6.
+                    <span class="text-emerald-400 font-bold">System initialized:</span> Ricardo Cunha Costa Studio v3.0.
                   </div>
                   <div>
-                    Conectado ao cluster industrial e produtos web modernos.
+                    Conectado ao portfólio de sites, e-commerces e sistemas críticos.
                   </div>
                   <div>
-                    Digite <span class="text-cyan-400 font-bold">help</span> para comandos ou teste: <span class="text-cyan-400 font-bold">skills</span>, <span class="text-cyan-400 font-bold">projects</span>, <span class="text-cyan-400 font-bold">contact</span>.
+                    Digite <span class="text-cyan-400 font-bold">help</span> para comandos ou teste: <span class="text-cyan-400 font-bold">sites</span>, <span class="text-cyan-400 font-bold">packages</span>, <span class="text-cyan-400 font-bold">contact</span>.
                   </div>
                 </div>
 
                 <!-- Input do Terminal -->
-                <form id="cli-form" class="flex items-center gap-2 px-4 py-2.5 bg-slate-950/80 border-t border-slate-800 font-mono text-xs">
+                <form id="cli-form" class="flex items-center gap-2 px-4 py-2.5 bg-slate-950 border-t border-slate-800 font-mono text-xs">
                   <span class="text-emerald-400 font-bold">ricardo@mesh:~$</span>
                   <input
                     id="cli-input"
                     type="text"
-                    placeholder="digite help, skills, projects..."
+                    placeholder="digite help, sites, packages..."
                     class="bg-transparent border-none outline-none text-white flex-grow font-mono"
                     autocomplete="off"
                     spellcheck="false"
@@ -321,215 +351,761 @@
         </div>
       </section>
 
-      <!-- BENTO GRID: SOBRE MIM & FORMAÇÃO -->
-      <section id="s-about" class="py-24 bg-slate-950/40 border-y border-white/5 relative">
+      <!-- 2. VITRINE VISUAL DE SITES & PROJETOS REALIZADOS -->
+      <section id="s-projects" class="py-24 bg-slate-100/70 dark:bg-slate-950/40 border-y border-slate-200 dark:border-white/5 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="inline-block px-4 py-1 bg-blue-950/40 border border-blue-500/30 rounded-full text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-3">
-              Engenharia & Solidez
+          <div class="text-center max-w-3xl mx-auto mb-12">
+            <span class="inline-block px-4 py-1 bg-blue-100 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-500/30 rounded-full text-xs font-semibold text-blue-700 dark:text-cyan-400 uppercase tracking-wide mb-3">
+              Portfólio Visual & Sistemas
             </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              A Força de uma <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-400">Dupla Formação</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Sites & Projetos <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400">Já Realizados</span>
             </h2>
-            <p class="text-slate-400 mt-4 text-base md:text-lg">
-              Unindo a profundidade da Engenharia da Computação à cultura de prevenção de falhas e controle estatístico da Gestão da Qualidade.
+            <p class="text-slate-600 dark:text-slate-400 mt-4 text-base md:text-lg">
+              Explore a vitrine visual de sites publicados, lojas virtuais e plataformas industriais que operam em produção real.
             </p>
           </div>
 
-          <!-- Bento Grid Layout -->
-          <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-            <!-- Card Principal (8 Colunas) -->
-            <div class="md:col-span-8 p-8 bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between">
-              <div>
-                <div class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400 mb-3 flex items-center gap-2">
-                  <i class="ri-graduation-cap-fill text-cyan-400 text-lg"></i>
-                  <span>Formação Acadêmica Diferenciada</span>
+          <!-- Filtros / Abas de Categoria (Incluindo Aba Visual de Sites Realizados) -->
+          <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+            <button onclick="filterProjects('sites', this)" class="filter-pill-btn active-pill inline-flex items-center gap-2">
+              <i class="ri-window-line"></i>
+              <span>Sites Realizados (Visual)</span>
+            </button>
+            <button onclick="filterProjects('all', this)" class="filter-pill-btn">Todos os Projetos</button>
+            <button onclick="filterProjects('ecommerce', this)" class="filter-pill-btn">E-Commerce & Vendas</button>
+            <button onclick="filterProjects('fullstack', this)" class="filter-pill-btn">Full Stack & Web</button>
+            <button onclick="filterProjects('industria', this)" class="filter-pill-btn">Indústria 4.0 & IoT</button>
+          </div>
+
+          <!-- Grid de Projetos & Vitrine Visual -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- 1. Tech Automação Brasil (Site Visual + E-Commerce) -->
+            <article class="project-card-item flex flex-col p-5 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-cyan-500/50 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group shadow-sm dark:shadow-none" data-category="sites ecommerce all">
+              <!-- Preview Visual em Browser Mockup -->
+              <div class="browser-mockup mb-5">
+                <div class="browser-topbar">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div class="browser-url-bar">https://techautomacaobrasil.com.br</div>
+                  <span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold">AO VIVO</span>
                 </div>
-                <h3 class="text-2xl sm:text-3xl font-extrabold text-white mb-4">
-                  Engenharia da Computação (FUCAPI) & Gestão da Qualidade (Martha Falcão)
+                <div class="h-40 p-3.5 bg-gradient-to-br from-slate-900 via-slate-800 to-cyan-950 relative overflow-hidden flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                      <span class="w-5 h-5 rounded-md bg-cyan-500/20 border border-cyan-400/40 flex items-center justify-center text-cyan-300 text-xs">
+                        <i class="ri-shopping-bag-3-fill"></i>
+                      </span>
+                      <span class="text-[11px] font-bold text-white tracking-tight">TECH AUTOMAÇÃO</span>
+                    </div>
+                    <div class="flex gap-1.5">
+                      <span class="w-8 h-1.5 rounded-full bg-white/20"></span>
+                      <span class="w-8 h-1.5 rounded-full bg-white/20"></span>
+                      <span class="w-6 h-1.5 rounded-full bg-cyan-400/70"></span>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 my-2">
+                    <div class="col-span-2 bg-white/10 border border-white/10 rounded-lg p-2">
+                      <div class="w-16 h-1.5 bg-cyan-400 rounded-full mb-1.5"></div>
+                      <div class="w-full h-2 bg-white/80 rounded-full mb-1"></div>
+                      <div class="w-3/4 h-1.5 bg-white/40 rounded-full"></div>
+                    </div>
+                    <div class="bg-cyan-500/20 border border-cyan-400/30 rounded-lg flex items-center justify-center text-cyan-300">
+                      <i class="ri-cpu-line text-xl"></i>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-3 gap-1.5">
+                    <div class="h-7 rounded bg-white/10 border border-white/10 flex items-center justify-center text-[9px] font-mono text-slate-200">Sensores</div>
+                    <div class="h-7 rounded bg-white/10 border border-white/10 flex items-center justify-center text-[9px] font-mono text-slate-200">Elétrica</div>
+                    <div class="h-7 rounded bg-emerald-500/25 border border-emerald-400/30 flex items-center justify-center text-[9px] font-mono text-emerald-200">Checkout</div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Tech Automação Brasil</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 flex-grow">
+                Plataforma completa de e-commerce e catálogo industrial para componentes de automação, sensores, elétrica e ferramentas com checkout integrado ao WhatsApp.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">E-Commerce</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Full Stack</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">SEO Técnico</span>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 text-xs font-bold">
+                <button onclick="openProjectModal('techautomacao')" class="text-blue-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1.5 transition cursor-pointer">
+                  <i class="ri-search-eye-line text-sm"></i>
+                  <span>Ver Detalhes</span>
+                </button>
+                <a href="https://techautomacaobrasil.com.br/" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white inline-flex items-center gap-1.5 transition">
+                  <span>Visitar Site</span>
+                  <i class="ri-external-link-line text-sm"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 2. Álbum Digital Interativo (Site Visual Next.js 15) -->
+            <article class="project-card-item flex flex-col p-5 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-violet-500/50 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group shadow-sm dark:shadow-none" data-category="sites fullstack all">
+              <div class="browser-mockup mb-5">
+                <div class="browser-topbar">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div class="browser-url-bar">album-interativo.vercel.app</div>
+                  <span class="px-2 py-0.5 rounded-full bg-violet-500/15 text-violet-700 dark:text-violet-300 text-[10px] font-bold">NEXT.JS 15</span>
+                </div>
+                <div class="h-40 p-3.5 bg-gradient-to-br from-indigo-950 via-slate-900 to-purple-950 relative overflow-hidden flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-white flex items-center gap-1.5">
+                      <i class="ri-layout-masonry-line text-violet-400"></i> Álbum Digital
+                    </span>
+                    <span class="px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 text-[9px] font-mono">60 FPS Drag & Drop</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-2 my-2">
+                    <div class="h-14 rounded-lg bg-gradient-to-b from-violet-500/30 to-indigo-500/10 border border-violet-400/30 flex items-center justify-center text-violet-200 text-xs font-bold">#01</div>
+                    <div class="h-14 rounded-lg bg-gradient-to-b from-fuchsia-500/30 to-purple-500/10 border border-fuchsia-400/30 flex items-center justify-center text-fuchsia-200 text-xs font-bold">#02</div>
+                    <div class="h-14 rounded-lg bg-white/5 border border-dashed border-white/25 flex items-center justify-center text-white/40 text-[10px]">Drop</div>
+                    <div class="h-14 rounded-lg bg-gradient-to-b from-cyan-500/30 to-blue-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-200 text-xs font-bold">#04</div>
+                  </div>
+                  <div class="flex items-center justify-between text-[9px] font-mono text-slate-300">
+                    <span>JWT HttpOnly • Prisma</span>
+                    <span class="text-emerald-400">● Online</span>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Álbum Digital Interativo</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 flex-grow">
+                Aplicação web de alta fidelidade com Next.js 15, TypeScript, Prisma e Tailwind CSS. Sessões seguras JWT HttpOnly, drag-and-drop @dnd-kit e Framer Motion.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Next.js 15</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">TypeScript</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Framer Motion</span>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 text-xs font-bold">
+                <button onclick="openProjectModal('album')" class="text-blue-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1.5 transition cursor-pointer">
+                  <i class="ri-search-eye-line text-sm"></i>
+                  <span>Ver Detalhes</span>
+                </button>
+                <a href="https://github.com/ricardocostadeveloper" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white inline-flex items-center gap-1.5 transition">
+                  <i class="ri-github-line text-sm"></i>
+                  <span>GitHub</span>
+                  <i class="ri-external-link-line text-sm"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 3. Portal dos Estagiários SEMAD (Site Visual Institucional) -->
+            <article class="project-card-item flex flex-col p-5 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-amber-500/50 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group shadow-sm dark:shadow-none" data-category="sites fullstack all">
+              <div class="browser-mockup mb-5">
+                <div class="browser-topbar">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div class="browser-url-bar">estagiarios.manaus.am.gov.br</div>
+                  <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-bold">GOV WEB</span>
+                </div>
+                <div class="h-40 p-3.5 bg-gradient-to-br from-slate-900 via-amber-950/50 to-slate-900 relative overflow-hidden flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-bold text-white flex items-center gap-1.5">
+                      <i class="ri-government-line text-amber-400"></i> Portal SEMAD
+                    </span>
+                    <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 text-[9px] font-mono">Manaus/AM</span>
+                  </div>
+                  <div class="bg-white/10 border border-white/10 rounded-lg p-2.5 space-y-1.5">
+                    <div class="flex items-center justify-between text-[10px] text-amber-200 font-semibold">
+                      <span>Gestão de Estágios</span>
+                      <span>+500 Bolsistas</span>
+                    </div>
+                    <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+                      <div class="w-4/5 h-full bg-amber-400 rounded-full"></div>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div class="h-6 rounded bg-white/10 flex items-center justify-center text-[9px] text-slate-200">Frequência Digital</div>
+                    <div class="h-6 rounded bg-white/10 flex items-center justify-center text-[9px] text-slate-200">Relatórios PDF</div>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Portal dos Estagiários (SEMAD)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 flex-grow">
+                Portal institucional centralizado para o programa municipal de estágios da Prefeitura de Manaus, atendendo centenas de estudantes e secretarias.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Portal Web</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Laravel</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">React.js</span>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 text-xs font-bold">
+                <button onclick="openProjectModal('semad')" class="text-blue-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1.5 transition cursor-pointer">
+                  <i class="ri-search-eye-line text-sm"></i>
+                  <span>Ver Detalhes</span>
+                </button>
+                <a href="https://github.com/ricardocostadeveloper" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white inline-flex items-center gap-1.5 transition">
+                  <i class="ri-github-line text-sm"></i>
+                  <span>GitHub</span>
+                  <i class="ri-external-link-line text-sm"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 4. Portfólio & Landing Pages de Alta Conversão (Site Visual) -->
+            <article class="project-card-item flex flex-col p-5 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group shadow-sm dark:shadow-none" data-category="sites fullstack all">
+              <div class="browser-mockup mb-5">
+                <div class="browser-topbar">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+                  </div>
+                  <div class="browser-url-bar">ricardo-costa-portfolio.vercel.app</div>
+                  <span class="px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-700 dark:text-blue-300 text-[10px] font-bold">LIGHT/DARK</span>
+                </div>
+                <div class="h-40 overflow-hidden relative bg-slate-900">
+                  <img
+                    src="assets/image/preview.png"
+                    alt="Preview visual do site Ricardo Costa"
+                    class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent flex items-end p-3">
+                    <span class="text-[10px] font-mono text-cyan-300 bg-slate-950/80 px-2.5 py-0.5 rounded-full border border-cyan-500/30">
+                      UI/UX • Responsivo • Tema Dinâmico
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Landing Pages & Sites Autorais</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 flex-grow">
+                Sites institucionais e landing pages modernas com carregamento ultrarrápido, tema claro/escuro, animações fluidas e foco total em conversão via WhatsApp.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Tailwind CSS</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">UI/UX</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Conversão</span>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 text-xs font-bold">
+                <a href="#s-packages" class="text-blue-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1.5 transition">
+                  <i class="ri-price-tag-3-line text-sm"></i>
+                  <span>Ver Pacotes</span>
+                </a>
+                <a href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Quero%20um%20site%20profissional." target="_blank" rel="noopener" class="text-emerald-600 dark:text-emerald-400 hover:underline inline-flex items-center gap-1.5 transition">
+                  <span>Solicitar Igual</span>
+                  <i class="ri-whatsapp-line text-sm"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 5. Print Process Control System (PPCS) -->
+            <article class="project-card-item flex flex-col p-5 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-blue-500/50 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group shadow-sm dark:shadow-none" data-category="industria all">
+              <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/90 to-blue-950 flex flex-col items-center justify-center relative mb-5 border border-slate-800/80 overflow-hidden group-hover:border-blue-500/40 transition">
+                <div class="w-16 h-16 rounded-2xl bg-blue-500/15 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-xl shadow-blue-500/15 group-hover:scale-110 transition-all duration-300">
+                  <i class="ri-cpu-line text-3xl"></i>
+                </div>
+                <span class="mt-2 font-mono text-[10px] text-slate-300 tracking-wider font-semibold uppercase">Poka-Yoke IoT • SMT</span>
+                <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 bg-slate-950/90 border border-blue-500/40 text-cyan-400 text-xs font-bold rounded-full">
+                  <i class="ri-shield-flash-line text-xs"></i>
+                  <span>Visteon SMT</span>
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Print Process Control (PPCS)</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 flex-grow">
+                Aplicação Poka-Yoke integrada a microcontroladores ESP32 via WebSockets, validando parâmetros e bloqueando erros operacionais na fabricação de placas PCB.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Indústria 4.0</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">ESP32</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">WebSockets</span>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 text-xs font-bold">
+                <button onclick="openProjectModal('ppcs')" class="text-blue-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1.5 transition cursor-pointer">
+                  <i class="ri-search-eye-line text-sm"></i>
+                  <span>Ver Arquitetura</span>
+                </button>
+                <a href="https://github.com/Visteon-Manaus" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white inline-flex items-center gap-1.5 transition">
+                  <i class="ri-github-line text-sm"></i>
+                  <span>GitHub Visteon</span>
+                  <i class="ri-external-link-line text-sm"></i>
+                </a>
+              </div>
+            </article>
+
+            <!-- 6. Sistema Andon Industrial -->
+            <article class="project-card-item flex flex-col p-5 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group shadow-sm dark:shadow-none" data-category="industria all">
+              <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/90 to-emerald-950 flex flex-col items-center justify-center relative mb-5 border border-slate-800/80 overflow-hidden group-hover:border-emerald-500/40 transition">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-xl shadow-emerald-500/15 group-hover:scale-110 transition-all duration-300">
+                  <i class="ri-dashboard-3-fill text-3xl"></i>
+                </div>
+                <span class="mt-2 font-mono text-[10px] text-slate-300 tracking-wider font-semibold uppercase">Telemetria & Gestão OEE</span>
+                <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 bg-slate-950/90 border border-emerald-500/40 text-emerald-400 text-xs font-bold rounded-full">
+                  <i class="ri-pulse-line text-xs animate-pulse"></i>
+                  <span>Tempo Real</span>
+                </span>
+              </div>
+              <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Sistema Andon Industrial</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5 flex-grow">
+                Plataforma de controle e gestão visual em tempo real para monitoramento de ordens de serviço, métricas OEE de manutenção e status das linhas de montagem.
+              </p>
+              <div class="flex flex-wrap gap-1.5 mb-5">
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Dashboards</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Laravel</span>
+                <span class="px-2.5 py-0.5 bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-full text-xs font-medium">Tempo Real</span>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-800 text-xs font-bold">
+                <button onclick="openProjectModal('andon')" class="text-blue-600 dark:text-cyan-400 hover:underline inline-flex items-center gap-1.5 transition cursor-pointer">
+                  <i class="ri-search-eye-line text-sm"></i>
+                  <span>Ver Arquitetura</span>
+                </button>
+                <a href="https://github.com/Visteon-Manaus" target="_blank" rel="noopener" class="text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-white inline-flex items-center gap-1.5 transition">
+                  <i class="ri-github-line text-sm"></i>
+                  <span>GitHub Visteon</span>
+                  <i class="ri-external-link-line text-sm"></i>
+                </a>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. ABA DE SERVIÇOS INTERATIVA -->
+      <section id="s-services" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="inline-block px-4 py-1 bg-blue-100 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-500/30 rounded-full text-xs font-semibold text-blue-700 dark:text-cyan-400 uppercase tracking-wide mb-3">
+              Aba de Serviços Especializados
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Soluções Sob Medida para o <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400">Seu Negócio</span>
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-4 text-base md:text-lg">
+              Selecione uma aba abaixo para explorar o escopo, entregas e diferenciais de cada serviço.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-10 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-3xl backdrop-blur-xl shadow-sm dark:shadow-none">
+            <!-- Coluna das Abas de Serviços -->
+            <div class="lg:col-span-4 flex flex-col gap-3">
+              <button onclick="switchService('websites')" class="service-tab-btn active-tab" data-service="websites">
+                <h3 class="text-base font-semibold text-slate-800 dark:text-white flex items-center gap-2.5">
+                  <i class="ri-window-2-line text-blue-600 dark:text-blue-400 text-lg"></i>
+                  <span>Sites & Landing Pages</span>
                 </h3>
-                <p class="text-slate-300 leading-relaxed mb-6">
-                  Com mais de 8 anos de carreira comprovada, minha atuação transcende o desenvolvimento tradicional: projeto arquiteturas com mentalidade de tolerância zero a falhas.
-                  Transito naturalmente da integração física de microcontroladores (ESP32) no chão de fábrica da multinacional Visteon até a engenharia de interfaces modernas em Next.js 15 e plataformas públicas com milhares de usuários.
-                </p>
-              </div>
+                <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">Alta conversão, SEO e design responsivo</span>
+              </button>
 
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-slate-800">
-                <div class="flex items-start gap-3 text-sm text-slate-300">
-                  <i class="ri-checkbox-circle-fill text-cyan-400 text-base flex-shrink-0 mt-0.5"></i>
-                  <span>Metodologias Lean, Poka-Yoke (prevenção de erros) e auditoria de processos.</span>
-                </div>
-                <div class="flex items-start gap-3 text-sm text-slate-300">
-                  <i class="ri-checkbox-circle-fill text-cyan-400 text-base flex-shrink-0 mt-0.5"></i>
-                  <span>Sistemas distribuídos e telemetria em tempo real com baixa latência.</span>
-                </div>
-              </div>
+              <button onclick="switchService('ecommerce')" class="service-tab-btn" data-service="ecommerce">
+                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2.5">
+                  <i class="ri-shopping-cart-2-line text-emerald-600 dark:text-emerald-400 text-lg"></i>
+                  <span>E-Commerce & Catálogos</span>
+                </h3>
+                <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">Lojas virtuais rápidas e escaláveis</span>
+              </button>
+
+              <button onclick="switchService('fullstack')" class="service-tab-btn" data-service="fullstack">
+                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2.5">
+                  <i class="ri-code-s-slash-line text-violet-600 dark:text-violet-400 text-lg"></i>
+                  <span>Sistemas Web & APIs</span>
+                </h3>
+                <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">Next.js 15, Node.js, Laravel e Cloud</span>
+              </button>
+
+              <button onclick="switchService('industria')" class="service-tab-btn" data-service="industria">
+                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2.5">
+                  <i class="ri-cpu-line text-cyan-600 dark:text-cyan-400 text-lg"></i>
+                  <span>Indústria 4.0 & IoT</span>
+                </h3>
+                <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">ESP32, Poka-Yoke, Andon e WebSockets</span>
+              </button>
             </div>
 
-            <!-- Card Indústria 4.0 (4 Colunas) -->
-            <div class="md:col-span-4 p-8 bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between">
+            <!-- Painel de Detalhes do Serviço Selecionado -->
+            <div class="lg:col-span-8 lg:border-l lg:border-slate-200 dark:lg:border-slate-800 lg:pl-8 flex flex-col justify-between">
               <div>
-                <div class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400 mb-3 flex items-center gap-2">
-                  <i class="ri-building-4-line text-cyan-400 text-lg"></i>
-                  <span>Indústria 4.0</span>
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <span id="srv-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-cyan-400 border border-blue-200 dark:border-blue-500/30">
+                    Entrega Rápida • 7 a 15 dias
+                  </span>
+                  <span id="srv-ideal" class="text-xs font-mono text-slate-500 dark:text-slate-400">
+                    Ideal para empresas, profissionais e lançamentos
+                  </span>
                 </div>
-                <h4 class="text-xl font-bold text-white mb-3">IoT em Chão de Fábrica</h4>
-                <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                  Integração de hardware industrial (ESP32) via WebSockets com Laravel/Vue para bloquear erros no processo SMT e sistemas Andon com telemetria visual.
-                </p>
-              </div>
-              <div class="inline-block px-3 py-1 bg-slate-800/80 rounded-full text-xs font-medium text-slate-300 self-start border border-slate-700">
-                Visteon Amazonas
-              </div>
-            </div>
 
-            <!-- Card Frontend Avançado (4 Colunas) -->
-            <div class="md:col-span-4 p-8 bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between">
-              <div>
-                <div class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400 mb-3 flex items-center gap-2">
-                  <i class="ri-reactjs-line text-cyan-400 text-lg"></i>
-                  <span>Frontend Moderno</span>
-                </div>
-                <h4 class="text-xl font-bold text-white mb-3">Next.js 15 & React</h4>
-                <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                  Interfaces fluidas a 60 FPS com TypeScript estrito, Framer Motion, @dnd-kit para drag and drop, Tailwind CSS e autenticação JWT em cookies HttpOnly seguros.
-                </p>
-              </div>
-              <div class="inline-block px-3 py-1 bg-slate-800/80 rounded-full text-xs font-medium text-slate-300 self-start border border-slate-700">
-                App Router • Server Actions
-              </div>
-            </div>
+                <h3 id="srv-title" class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-3">
+                  Criação de Sites Profissionais & Landing Pages
+                </h3>
 
-            <!-- Card Backend & Cloud (4 Colunas) -->
-            <div class="md:col-span-4 p-8 bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between">
-              <div>
-                <div class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400 mb-3 flex items-center gap-2">
-                  <i class="ri-server-line text-cyan-400 text-lg"></i>
-                  <span>Backend Escalável</span>
-                </div>
-                <h4 class="text-xl font-bold text-white mb-3">Node.js, NestJS & Laravel</h4>
-                <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                  APIs REST robustas, modelagem com Prisma ORM, conteinerização com Docker, arquitetura modular e bancos relacionais MySQL/PostgreSQL otimizados.
+                <p id="srv-desc" class="text-slate-600 dark:text-slate-300 text-sm md:text-base leading-relaxed mb-6">
+                  Desenvolvimento de sites modernos com foco em credibilidade, velocidade (Core Web Vitals) e conversão de visitantes em clientes no WhatsApp. Interface exclusiva com suporte a tema claro/escuro e otimização completa para o Google.
                 </p>
-              </div>
-              <div class="inline-block px-3 py-1 bg-slate-800/80 rounded-full text-xs font-medium text-slate-300 self-start border border-slate-700">
-                Alta Confiabilidade • Clean Code
-              </div>
-            </div>
 
-            <!-- Card E-Commerce & Negócio (4 Colunas) -->
-            <div class="md:col-span-4 p-8 bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between">
-              <div>
-                <div class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400 mb-3 flex items-center gap-2">
-                  <i class="ri-shopping-cart-2-line text-cyan-400 text-lg"></i>
-                  <span>E-Commerce & Vendas</span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6" id="srv-deliverables">
+                  <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+                    <i class="ri-checkbox-circle-fill text-blue-600 dark:text-cyan-400 mt-0.5"></i>
+                    <span>Design exclusivo 100% responsivo (Mobile + Desktop)</span>
+                  </div>
+                  <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+                    <i class="ri-checkbox-circle-fill text-blue-600 dark:text-cyan-400 mt-0.5"></i>
+                    <span>SEO técnico estruturado para ranqueamento no Google</span>
+                  </div>
+                  <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+                    <i class="ri-checkbox-circle-fill text-blue-600 dark:text-cyan-400 mt-0.5"></i>
+                    <span>Integração direta com WhatsApp, formulários e Analytics</span>
+                  </div>
+                  <div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-sm text-slate-700 dark:text-slate-300">
+                    <i class="ri-checkbox-circle-fill text-blue-600 dark:text-cyan-400 mt-0.5"></i>
+                    <span>Publicação assistida em domínio próprio com SSL</span>
+                  </div>
                 </div>
-                <h4 class="text-xl font-bold text-white mb-3">Tech Automação Brasil</h4>
-                <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                  Plataforma completa em produção com catálogo industrial e fluxo de vendas para componentes, sensores e materiais elétricos no Brasil.
-                </p>
               </div>
-              <div class="inline-block px-3 py-1 bg-slate-800/80 rounded-full text-xs font-medium text-slate-300 self-start border border-slate-700">
-                Em Produção
+
+              <div class="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-200 dark:border-slate-800">
+                <a href="#s-packages" class="inline-flex items-center gap-2 text-sm font-bold text-blue-600 dark:text-cyan-400 hover:underline">
+                  <span>Ver pacotes e valores</span>
+                  <i class="ri-arrow-down-line"></i>
+                </a>
+                <a
+                  id="srv-cta"
+                  href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Tenho%20interesse%20no%20serviço%20de%20Sites%20e%20Landing%20Pages."
+                  target="_blank"
+                  rel="noopener"
+                  class="inline-flex items-center gap-2 px-6 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold rounded-full shadow-lg shadow-emerald-600/20 transition"
+                >
+                  <i class="ri-whatsapp-line text-lg"></i>
+                  <span>Solicitar Orçamento</span>
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- EXPERIÊNCIA PROFISSIONAL COM ABAS BLINDADAS -->
-      <section id="s-experience" class="py-24 relative">
+      <!-- 4. PACOTES COM OS VALORES -->
+      <section id="s-packages" class="py-24 bg-slate-100/70 dark:bg-slate-950/40 border-y border-slate-200 dark:border-white/5 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="inline-block px-4 py-1 bg-emerald-100 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-500/30 rounded-full text-xs font-semibold text-emerald-700 dark:text-emerald-400 uppercase tracking-wide mb-3">
+              Investimento Transparente
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Pacotes & <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-emerald-600 dark:from-blue-400 dark:to-emerald-400">Valores</span>
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-4 text-base md:text-lg">
+              Escolha o formato ideal para o momento do seu negócio. Pagamento facilitado em até 2x (50% entrada + 50% na entrega) ou parcelado no cartão.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
+            <!-- Pacote 1: Landing Page -->
+            <div class="flex flex-col justify-between p-8 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm dark:shadow-none hover:border-blue-500/40 transition">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Essencial</span>
+                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Prazo: ~7 dias</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">Landing Page Profissional</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  Ideal para profissionais liberais, campanhas de tráfego pago e captação rápida de leads no WhatsApp.
+                </p>
+
+                <div class="mb-6 pb-6 border-b border-slate-200 dark:border-slate-800">
+                  <span class="text-xs text-slate-500 dark:text-slate-400 block">A partir de</span>
+                  <div class="flex items-baseline gap-1 mt-1">
+                    <span class="text-sm font-bold text-slate-600 dark:text-slate-300">R$</span>
+                    <span class="text-4xl font-extrabold text-slate-900 dark:text-white">1.200</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400 ml-1">projeto único</span>
+                  </div>
+                </div>
+
+                <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8">
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Página única de alta conversão (até 6 seções)</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Design 100% responsivo (Celular e Desktop)</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Botão flutuante & links diretos para WhatsApp</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>SEO básico + Certificado SSL + Publicação</span></li>
+                </ul>
+              </div>
+
+              <a
+                href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Tenho%20interesse%20no%20pacote%20Landing%20Page%20Profissional%20(R$%201.200)."
+                target="_blank"
+                rel="noopener"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-blue-600 dark:hover:bg-blue-600 text-white font-bold text-sm transition"
+              >
+                <span>Contratar Landing Page</span>
+                <i class="ri-arrow-right-line"></i>
+              </a>
+            </div>
+
+            <!-- Pacote 2: Site Institucional (Destaque) -->
+            <div class="flex flex-col justify-between p-8 bg-white dark:bg-slate-900/90 border-2 border-blue-600 dark:border-blue-500 rounded-3xl shadow-xl shadow-blue-600/10 relative transform lg:-translate-y-2">
+              <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-extrabold uppercase tracking-wider shadow-md">
+                Mais Escolhido
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-4 mt-1">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-blue-500/30">Profissional</span>
+                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Prazo: 10–15 dias</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">Site Institucional Completo</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  Para empresas e marcas que buscam autoridade digital, vitrine de serviços, tema claro/escuro e SEO avançado.
+                </p>
+
+                <div class="mb-6 pb-6 border-b border-slate-200 dark:border-slate-800">
+                  <span class="text-xs text-slate-500 dark:text-slate-400 block">A partir de</span>
+                  <div class="flex items-baseline gap-1 mt-1">
+                    <span class="text-sm font-bold text-blue-600 dark:text-cyan-400">R$</span>
+                    <span class="text-4xl font-extrabold text-slate-900 dark:text-white">2.400</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400 ml-1">projeto único</span>
+                  </div>
+                </div>
+
+                <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8">
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Estrutura multipágina ou seções completas</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Seletor de Tema Claro / Escuro personalizado</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Vitrine de projetos, serviços, pacotes e feedback</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Otimização Core Web Vitals (Nota 95+ Performance)</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>30 dias de suporte técnico pós-entrega</span></li>
+                </ul>
+              </div>
+
+              <a
+                href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Quero%20contratar%20o%20pacote%20Site%20Institucional%20Completo%20(R$%202.400)."
+                target="_blank"
+                rel="noopener"
+                class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition"
+              >
+                <i class="ri-whatsapp-line text-lg"></i>
+                <span>Quero Este Pacote</span>
+              </a>
+            </div>
+
+            <!-- Pacote 3: E-Commerce / Sistema Sob Medida -->
+            <div class="flex flex-col justify-between p-8 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm dark:shadow-none hover:border-cyan-500/40 transition">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30">Sob Medida</span>
+                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Prazo: 20–35 dias</span>
+                </div>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">E-Commerce & Sistema Web</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
+                  Para lojas virtuais completas, painéis administrativos, integrações via API, bancos de dados e soluções corporativas.
+                </p>
+
+                <div class="mb-6 pb-6 border-b border-slate-200 dark:border-slate-800">
+                  <span class="text-xs text-slate-500 dark:text-slate-400 block">Investimento a partir de</span>
+                  <div class="flex items-baseline gap-1 mt-1">
+                    <span class="text-sm font-bold text-slate-600 dark:text-slate-300">R$</span>
+                    <span class="text-4xl font-extrabold text-slate-900 dark:text-white">4.500</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400 ml-1">sob escopo</span>
+                  </div>
+                </div>
+
+                <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8">
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Arquitetura Full Stack (Next.js, Node.js ou Laravel)</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Catálogo, carrinho, checkout ou dashboard próprio</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Banco de dados MySQL/PostgreSQL + Autenticação</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Deploy em Docker / Cloud com suporte dedicado</span></li>
+                </ul>
+              </div>
+
+              <a
+                href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Gostaria%20de%20um%20orçamento%20para%20E-Commerce%20ou%20Sistema%20Sob%20Medida."
+                target="_blank"
+                rel="noopener"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 dark:hover:bg-emerald-600 text-white font-bold text-sm transition"
+              >
+                <span>Solicitar Proposta</span>
+                <i class="ri-arrow-right-line"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FEEDBACK DOS CLIENTES -->
+      <section id="s-testimonials" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="inline-block px-4 py-1 bg-amber-100 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-500/30 rounded-full text-xs font-semibold text-amber-700 dark:text-amber-400 uppercase tracking-wide mb-3">
+              Prova Social & Confiança
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              Feedback dos <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400">Clientes</span>
+            </h2>
+            <p class="text-slate-600 dark:text-slate-400 mt-4 text-base md:text-lg">
+              O que parceiros, gestores e empresários dizem sobre a qualidade das entregas, prazos e resultados em produção.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Depoimento 1 -->
+            <article class="p-7 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-3xl backdrop-blur-xl shadow-sm dark:shadow-none flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-1 text-amber-400 text-base">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30">
+                    E-Commerce
+                  </span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6 italic">
+                  "O Ricardo estruturou nossa loja virtual do zero com extrema agilidade. O catálogo ficou rápido no celular e a integração direta com nosso WhatsApp aumentou muito os pedidos de orçamento."
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-600 to-cyan-500 flex items-center justify-center text-white font-bold text-sm">
+                  TA
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900 dark:text-white">Diretoria Comercial</h4>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Tech Automação Brasil</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Depoimento 2 -->
+            <article class="p-7 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-3xl backdrop-blur-xl shadow-sm dark:shadow-none flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-1 text-amber-400 text-base">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 dark:bg-blue-950/50 text-blue-700 dark:text-cyan-400 border border-blue-200 dark:border-blue-500/30">
+                    Sistemas & IoT
+                  </span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6 italic">
+                  "Visão técnica rara: une domínio de código moderno com mentalidade de qualidade industrial. Os sistemas entregues rodam em tempo real com estabilidade exemplar e zero retrabalho."
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-indigo-600 to-violet-500 flex items-center justify-center text-white font-bold text-sm">
+                  EP
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900 dark:text-white">Coordenação de Engenharia</h4>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Operações Industriais SMT</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Depoimento 3 -->
+            <article class="p-7 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-3xl backdrop-blur-xl shadow-sm dark:shadow-none flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between mb-4">
+                  <div class="flex items-center gap-1 text-amber-400 text-base">
+                    <i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i>
+                  </div>
+                  <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30">
+                    Portal Web
+                  </span>
+                </div>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6 italic">
+                  "Modernizou fluxos que antes eram manuais e demorados em uma plataforma web organizada e intuitiva. Comunicação clara do início ao fim e entrega dentro do prazo combinado."
+                </p>
+              </div>
+              <div class="flex items-center gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-br from-emerald-600 to-teal-500 flex items-center justify-center text-white font-bold text-sm">
+                  GS
+                </div>
+                <div>
+                  <h4 class="text-sm font-bold text-slate-900 dark:text-white">Gestão Administrativa</h4>
+                  <span class="text-xs text-slate-500 dark:text-slate-400">Setor Público Municipal</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. EXPERIÊNCIA PROFISSIONAL COM ABAS BLINDADAS -->
+      <section id="s-experience" class="py-24 bg-slate-100/70 dark:bg-slate-950/40 border-y border-slate-200 dark:border-white/5 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-3xl mx-auto mb-16">
-            <span class="inline-block px-4 py-1 bg-blue-950/40 border border-blue-500/30 rounded-full text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-3">
+            <span class="inline-block px-4 py-1 bg-blue-100 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-500/30 rounded-full text-xs font-semibold text-blue-700 dark:text-cyan-400 uppercase tracking-wide mb-3">
               Carreira Comprovada
             </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Trajetória em <span>Empresas de Destaque</span>
             </h2>
-            <p class="text-slate-400 mt-4 text-base md:text-lg">
+            <p class="text-slate-600 dark:text-slate-400 mt-4 text-base md:text-lg">
               Clique nas abas abaixo para alternar os detalhes, escopo e tecnologias de cada fase profissional.
             </p>
           </div>
 
           <!-- Contêiner Interativo de Experiência -->
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-10 bg-slate-900/60 border border-slate-800 rounded-3xl backdrop-blur-xl">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 p-6 md:p-10 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-3xl backdrop-blur-xl shadow-sm dark:shadow-none">
             <!-- Coluna das Abas (4 Colunas) -->
             <div class="lg:col-span-4 flex flex-col gap-3">
-              <!-- Aba 1: Visteon -->
-              <button
-                onclick="switchExperience('visteon')"
-                class="company-tab-btn active-tab"
-                data-company="visteon"
-              >
-                <h3 class="text-base font-semibold text-white flex items-center gap-2.5">
-                  <i class="ri-building-2-line text-blue-400 text-lg"></i>
+              <button onclick="switchExperience('visteon')" class="company-tab-btn active-tab" data-company="visteon">
+                <h3 class="text-base font-semibold text-slate-800 dark:text-white flex items-center gap-2.5">
+                  <i class="ri-building-2-line text-blue-600 dark:text-blue-400 text-lg"></i>
                   <span>Visteon Amazonas</span>
                 </h3>
-                <span class="text-xs text-slate-400 block mt-1">Set 2021 – Atual</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">Set 2021 – Atual</span>
               </button>
 
-              <!-- Aba 2: Tech Automação -->
-              <button
-                onclick="switchExperience('techautomacao')"
-                class="company-tab-btn"
-                data-company="techautomacao"
-              >
-                <h3 class="text-base font-semibold text-slate-300 flex items-center gap-2.5">
-                  <i class="ri-store-3-line text-emerald-400 text-lg"></i>
+              <button onclick="switchExperience('techautomacao')" class="company-tab-btn" data-company="techautomacao">
+                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2.5">
+                  <i class="ri-store-3-line text-emerald-600 dark:text-emerald-400 text-lg"></i>
                   <span>Tech Automação Brasil</span>
                 </h3>
-                <span class="text-xs text-slate-400 block mt-1">2024 – Atual</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">2024 – Atual</span>
               </button>
 
-              <!-- Aba 3: SEMAD -->
-              <button
-                onclick="switchExperience('semad')"
-                class="company-tab-btn"
-                data-company="semad"
-              >
-                <h3 class="text-base font-semibold text-slate-300 flex items-center gap-2.5">
-                  <i class="ri-government-line text-violet-400 text-lg"></i>
+              <button onclick="switchExperience('semad')" class="company-tab-btn" data-company="semad">
+                <h3 class="text-base font-semibold text-slate-700 dark:text-slate-300 flex items-center gap-2.5">
+                  <i class="ri-government-line text-violet-600 dark:text-violet-400 text-lg"></i>
                   <span>SEMAD - Prefeitura de Manaus</span>
                 </h3>
-                <span class="text-xs text-slate-400 block mt-1">Jan 2018 – Ago 2021</span>
+                <span class="text-xs text-slate-500 dark:text-slate-400 block mt-1">Jan 2018 – Ago 2021</span>
               </button>
             </div>
 
             <!-- Coluna de Detalhes da Experiência (8 Colunas) -->
-            <div class="lg:col-span-8 lg:border-l lg:border-slate-800 lg:pl-8 flex flex-col justify-between">
+            <div class="lg:col-span-8 lg:border-l lg:border-slate-200 dark:lg:border-slate-800 lg:pl-8 flex flex-col justify-between">
               <div>
                 <div class="mb-6">
-                  <h4 id="exp-title" class="text-2xl font-bold text-white mb-1">
+                  <h4 id="exp-title" class="text-2xl font-bold text-slate-900 dark:text-white mb-1">
                     Desenvolvedor Fullstack Sênior / Engenheiro de Software
                   </h4>
-                  <h5 id="exp-company" class="text-lg font-semibold text-cyan-400">
+                  <h5 id="exp-company" class="text-lg font-semibold text-blue-600 dark:text-cyan-400">
                     Visteon Amazonas
                   </h5>
-                  <p id="exp-date" class="text-xs font-mono text-slate-400 mt-1">
+                  <p id="exp-date" class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">
                     Set 2021 – Atual (Manaus, AM)
                   </p>
                 </div>
 
                 <div id="exp-desc" class="text-sm md:text-base leading-relaxed mb-6">
-                  <p class="text-slate-300 leading-relaxed mb-4">
+                  <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
                     Atuação de ponta a ponta no ecossistema industrial da multinacional Visteon com foco em Indústria 4.0, automação de chão de fábrica e sistemas de missão crítica:
                   </p>
-                  <ul class="space-y-3 text-slate-300">
+                  <ul class="space-y-3 text-slate-600 dark:text-slate-300">
                     <li class="flex items-start gap-2">
-                      <span class="text-cyan-400 font-bold mt-1">▹</span>
+                      <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
                       <span><strong>Sistema Poka-Yoke (PPCS):</strong> Arquitetura de solução com Laravel e Vue.js integrada em tempo real via WebSockets a microcontroladores ESP32 para validação à prova de falhas no processo de serigrafia SMT (fabricação de placas PCB automotivas).</span>
                     </li>
                     <li class="flex items-start gap-2">
-                      <span class="text-cyan-400 font-bold mt-1">▹</span>
+                      <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
                       <span><strong>Sistema Andon:</strong> Gestão visual e telemetria de linhas de montagem, controle de ordens de serviço de manutenção e métricas de OEE em tempo real.</span>
                     </li>
                     <li class="flex items-start gap-2">
-                      <span class="text-cyan-400 font-bold mt-1">▹</span>
+                      <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
                       <span><strong>ASTRO:</strong> Plataforma para controle analítico de falhas e histórico de ocorrências industriais (troubles).</span>
                     </li>
                     <li class="flex items-start gap-2">
-                      <span class="text-cyan-400 font-bold mt-1">▹</span>
+                      <span class="text-blue-600 dark:text-cyan-400 font-bold mt-1">▹</span>
                       <span><strong>Aplicações Modernas:</strong> Desenvolvimento de interfaces performáticas com Next.js 15 e TypeScript, Prisma ORM, Docker e relatórios analíticos de alta performance.</span>
                     </li>
                   </ul>
@@ -537,22 +1113,22 @@
               </div>
 
               <!-- Tags de Tecnologia -->
-              <div class="pt-6 border-t border-slate-800">
-                <span class="text-xs uppercase tracking-wider font-mono text-slate-400 font-bold block mb-3">
+              <div class="pt-6 border-t border-slate-200 dark:border-slate-800">
+                <span class="text-xs uppercase tracking-wider font-mono text-slate-500 dark:text-slate-400 font-bold block mb-3">
                   Tecnologias Utilizadas:
                 </span>
                 <div id="exp-techs" class="flex flex-wrap gap-2">
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">Next.js 15</span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">TypeScript</span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">Laravel</span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">Vue.js</span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">Node.js</span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">Prisma</span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">MySQL</span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">WebSockets</span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">ESP32</span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">Docker</span>
-                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-800/80 border border-slate-700/60 text-slate-300">Git</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">Next.js 15</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">TypeScript</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">Laravel</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">Vue.js</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">Node.js</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">Prisma</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">MySQL</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">WebSockets</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">ESP32</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">Docker</span>
+                  <span class="px-3 py-1 text-xs font-medium rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300">Git</span>
                 </div>
               </div>
             </div>
@@ -560,261 +1136,24 @@
         </div>
       </section>
 
-      <!-- PROJETOS EM DESTAQUE (VITRINE REAL SEM PLACEHOLDERS) -->
-      <section id="s-projects" class="py-24 bg-slate-950/40 border-y border-white/5 relative">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-14">
-            <span class="inline-block px-4 py-1 bg-blue-950/40 border border-blue-500/30 rounded-full text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-3">
-              Portfólio de Engenharia
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Cases Reais em <span>Produção</span>
-            </h2>
-            <p class="text-slate-400 mt-4 text-base md:text-lg">
-              Sistemas que operam com alta confiabilidade na indústria automotiva, administração pública e mercado digital.
-            </p>
-          </div>
-
-          <!-- Filtros de Categoria -->
-          <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
-            <button onclick="filterProjects('all', this)" class="filter-pill-btn active-pill">Todos</button>
-            <button onclick="filterProjects('industria', this)" class="filter-pill-btn">Indústria 4.0 & IoT</button>
-            <button onclick="filterProjects('ecommerce', this)" class="filter-pill-btn">E-Commerce & Vendas</button>
-            <button onclick="filterProjects('fullstack', this)" class="filter-pill-btn">Full Stack & Web Moderna</button>
-          </div>
-
-          <!-- Grid de Projetos -->
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            <!-- 1. Tech Automação Brasil -->
-            <article class="project-card-item flex flex-col p-6 bg-slate-900/60 border border-slate-800 hover:border-cyan-500/40 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group" data-category="ecommerce all">
-              <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/80 to-cyan-950/30 flex flex-col items-center justify-center relative mb-6 border border-slate-800/80 overflow-hidden group-hover:border-cyan-500/30 transition">
-                <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 shadow-xl shadow-cyan-500/15 group-hover:scale-110 group-hover:border-cyan-400 transition-all duration-300">
-                  <i class="ri-shopping-bag-3-fill text-3xl"></i>
-                </div>
-                <span class="mt-2 font-mono text-[10px] text-slate-400 tracking-wider font-semibold uppercase">E-Commerce Industrial</span>
-                <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 bg-slate-950/90 border border-emerald-500/40 text-emerald-400 text-xs font-bold rounded-full">
-                  <i class="ri-checkbox-circle-fill text-xs"></i>
-                  <span>Em Produção</span>
-                </span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2">Tech Automação Brasil</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-grow">
-                Plataforma completa de e-commerce e catálogo industrial para componentes de automação, sensores, elétrica e ferramentas, atendendo clientes no Brasil.
-              </p>
-              <div class="flex flex-wrap gap-1.5 mb-6">
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">E-Commerce</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Full Stack</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">MySQL</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">SEO</span>
-              </div>
-              <div class="flex items-center justify-between pt-4 border-t border-slate-800 text-xs font-bold">
-                <button onclick="openProjectModal('techautomacao')" class="text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5 transition">
-                  <i class="ri-search-eye-line text-sm"></i>
-                  <span>Ver Detalhes Técnicos</span>
-                </button>
-                <a href="https://techautomacaobrasil.com.br/" target="_blank" rel="noopener" class="text-slate-400 hover:text-white inline-flex items-center gap-1.5 transition">
-                  <span>Acessar Loja</span>
-                  <i class="ri-external-link-line text-sm"></i>
-                </a>
-              </div>
-            </article>
-
-            <!-- 2. Print Process Control System (PPCS) -->
-            <article class="project-card-item flex flex-col p-6 bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group" data-category="industria all">
-              <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/80 to-blue-950/30 flex flex-col items-center justify-center relative mb-6 border border-slate-800/80 overflow-hidden group-hover:border-blue-500/30 transition">
-                <div class="w-16 h-16 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 shadow-xl shadow-blue-500/15 group-hover:scale-110 group-hover:border-blue-400 transition-all duration-300">
-                  <i class="ri-cpu-line text-3xl"></i>
-                </div>
-                <span class="mt-2 font-mono text-[10px] text-slate-400 tracking-wider font-semibold uppercase">Poka-Yoke IoT • SMT</span>
-                <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 bg-slate-950/90 border border-blue-500/40 text-cyan-400 text-xs font-bold rounded-full">
-                  <i class="ri-shield-flash-line text-xs"></i>
-                  <span>Visteon SMT</span>
-                </span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2">Print Process Control (PPCS)</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-grow">
-                Aplicação Poka-Yoke integrada a microcontroladores ESP32 via WebSockets, validando parâmetros e bloqueando erros operacionais na fabricação de placas PCB.
-              </p>
-              <div class="flex flex-wrap gap-1.5 mb-6">
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Indústria 4.0</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">ESP32</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">WebSockets</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Laravel</span>
-              </div>
-              <div class="flex items-center justify-between pt-4 border-t border-slate-800 text-xs font-bold">
-                <button onclick="openProjectModal('ppcs')" class="text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5 transition">
-                  <i class="ri-search-eye-line text-sm"></i>
-                  <span>Ver Arquitetura</span>
-                </button>
-                <a href="https://github.com/Visteon-Manaus" target="_blank" rel="noopener" class="text-slate-400 hover:text-white inline-flex items-center gap-1.5 transition">
-                  <i class="ri-github-line text-sm"></i>
-                  <span>GitHub Visteon</span>
-                  <i class="ri-external-link-line text-sm"></i>
-                </a>
-              </div>
-            </article>
-
-            <!-- 3. Sistema Andon Industrial -->
-            <article class="project-card-item flex flex-col p-6 bg-slate-900/60 border border-slate-800 hover:border-emerald-500/40 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group" data-category="industria all">
-              <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/80 to-emerald-950/30 flex flex-col items-center justify-center relative mb-6 border border-slate-800/80 overflow-hidden group-hover:border-emerald-500/30 transition">
-                <div class="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shadow-xl shadow-emerald-500/15 group-hover:scale-110 group-hover:border-emerald-400 transition-all duration-300">
-                  <i class="ri-dashboard-3-fill text-3xl"></i>
-                </div>
-                <span class="mt-2 font-mono text-[10px] text-slate-400 tracking-wider font-semibold uppercase">Telemetria & Gestão OEE</span>
-                <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 bg-slate-950/90 border border-emerald-500/40 text-emerald-400 text-xs font-bold rounded-full">
-                  <i class="ri-pulse-line text-xs animate-pulse"></i>
-                  <span>Tempo Real</span>
-                </span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2">Sistema Andon Industrial</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-grow">
-                Plataforma de controle e gestão visual em tempo real para monitoramento de ordens de serviço, métricas OEE de manutenção e status das linhas de montagem.
-              </p>
-              <div class="flex flex-wrap gap-1.5 mb-6">
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Dashboards</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Laravel</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">MySQL</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Tempo Real</span>
-              </div>
-              <div class="flex items-center justify-between pt-4 border-t border-slate-800 text-xs font-bold">
-                <button onclick="openProjectModal('andon')" class="text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5 transition">
-                  <i class="ri-search-eye-line text-sm"></i>
-                  <span>Ver Arquitetura</span>
-                </button>
-                <a href="https://github.com/Visteon-Manaus" target="_blank" rel="noopener" class="text-slate-400 hover:text-white inline-flex items-center gap-1.5 transition">
-                  <i class="ri-github-line text-sm"></i>
-                  <span>GitHub Visteon</span>
-                  <i class="ri-external-link-line text-sm"></i>
-                </a>
-              </div>
-            </article>
-
-            <!-- 4. Álbum Digital Interativo -->
-            <article class="project-card-item flex flex-col p-6 bg-slate-900/60 border border-slate-800 hover:border-violet-500/40 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group" data-category="fullstack all">
-              <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/80 to-purple-950/30 flex flex-col items-center justify-center relative mb-6 border border-slate-800/80 overflow-hidden group-hover:border-violet-500/30 transition">
-                <div class="w-16 h-16 rounded-2xl bg-violet-500/10 border border-violet-500/30 flex items-center justify-center text-violet-400 shadow-xl shadow-violet-500/15 group-hover:scale-110 group-hover:border-violet-400 transition-all duration-300">
-                  <i class="ri-layout-masonry-line text-3xl"></i>
-                </div>
-                <span class="mt-2 font-mono text-[10px] text-slate-400 tracking-wider font-semibold uppercase">Next.js 15 • App Router</span>
-                <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 bg-slate-950/90 border border-violet-500/40 text-violet-400 text-xs font-bold rounded-full">
-                  <i class="ri-code-s-slash-line text-xs"></i>
-                  <span>Next.js 15</span>
-                </span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2">Álbum Digital Interativo</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-grow">
-                Aplicação web de alta fidelidade com Next.js 15, TypeScript, Prisma e Tailwind CSS. Sessões seguras com cookies JWT HttpOnly, drag-and-drop @dnd-kit e Framer Motion.
-              </p>
-              <div class="flex flex-wrap gap-1.5 mb-6">
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Next.js 15</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">TypeScript</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Prisma ORM</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Framer Motion</span>
-              </div>
-              <div class="flex items-center justify-between pt-4 border-t border-slate-800 text-xs font-bold">
-                <button onclick="openProjectModal('album')" class="text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5 transition">
-                  <i class="ri-search-eye-line text-sm"></i>
-                  <span>Ver Detalhes</span>
-                </button>
-                <a href="https://github.com/ricardocostadeveloper" target="_blank" rel="noopener" class="text-slate-400 hover:text-white inline-flex items-center gap-1.5 transition">
-                  <i class="ri-github-line text-sm"></i>
-                  <span>GitHub</span>
-                  <i class="ri-external-link-line text-sm"></i>
-                </a>
-              </div>
-            </article>
-
-            <!-- 5. ASTRO - Trouble Tracking -->
-            <article class="project-card-item flex flex-col p-6 bg-slate-900/60 border border-slate-800 hover:border-rose-500/40 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group" data-category="industria all">
-              <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/80 to-rose-950/30 flex flex-col items-center justify-center relative mb-6 border border-slate-800/80 overflow-hidden group-hover:border-rose-500/30 transition">
-                <div class="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center text-rose-400 shadow-xl shadow-rose-500/15 group-hover:scale-110 group-hover:border-rose-400 transition-all duration-300">
-                  <i class="ri-shield-check-line text-3xl"></i>
-                </div>
-                <span class="mt-2 font-mono text-[10px] text-slate-400 tracking-wider font-semibold uppercase">Trouble Tracking & Lean</span>
-                <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 bg-slate-950/90 border border-rose-500/40 text-rose-400 text-xs font-bold rounded-full">
-                  <i class="ri-award-line text-xs"></i>
-                  <span>Qualidade Fabril</span>
-                </span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2">ASTRO Process Tracking</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-grow">
-                Aplicação corporativa para apontamento de troubles e geração de relatórios históricos para análise de causa-raiz e melhoria contínua dos processos de montagem.
-              </p>
-              <div class="flex flex-wrap gap-1.5 mb-6">
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Auditoria</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Qualidade</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Laravel</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Vue.js</span>
-              </div>
-              <div class="flex items-center justify-between pt-4 border-t border-slate-800 text-xs font-bold">
-                <button onclick="openProjectModal('astro')" class="text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5 transition">
-                  <i class="ri-search-eye-line text-sm"></i>
-                  <span>Ver Arquitetura</span>
-                </button>
-                <a href="https://github.com/Visteon-Manaus" target="_blank" rel="noopener" class="text-slate-400 hover:text-white inline-flex items-center gap-1.5 transition">
-                  <i class="ri-github-line text-sm"></i>
-                  <span>GitHub Visteon</span>
-                  <i class="ri-external-link-line text-sm"></i>
-                </a>
-              </div>
-            </article>
-
-            <!-- 6. Portal dos Estagiários (SEMAD) -->
-            <article class="project-card-item flex flex-col p-6 bg-slate-900/60 border border-slate-800 hover:border-amber-500/40 rounded-3xl backdrop-blur-xl transition duration-300 hover:-translate-y-1.5 group" data-category="fullstack all">
-              <div class="h-44 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-900/80 to-amber-950/30 flex flex-col items-center justify-center relative mb-6 border border-slate-800/80 overflow-hidden group-hover:border-amber-500/30 transition">
-                <div class="w-16 h-16 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 shadow-xl shadow-amber-500/15 group-hover:scale-110 group-hover:border-amber-400 transition-all duration-300">
-                  <i class="ri-government-line text-3xl"></i>
-                </div>
-                <span class="mt-2 font-mono text-[10px] text-slate-400 tracking-wider font-semibold uppercase">Gestão Municipal SEMAD</span>
-                <span class="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 bg-slate-950/90 border border-amber-500/40 text-amber-400 text-xs font-bold rounded-full">
-                  <i class="ri-community-line text-xs"></i>
-                  <span>Setor Público</span>
-                </span>
-              </div>
-              <h3 class="text-xl font-bold text-white mb-2">Portal dos Estagiários (SEMAD)</h3>
-              <p class="text-sm text-slate-300 leading-relaxed mb-6 flex-grow">
-                Centralização e modernização de todos os fluxos e informações do programa municipal de estágios da Prefeitura de Manaus, atendendo centenas de estudantes e secretarias.
-              </p>
-              <div class="flex flex-wrap gap-1.5 mb-6">
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Setor Público</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">Laravel</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">React.js</span>
-                <span class="px-2.5 py-0.5 bg-slate-800 text-slate-300 rounded-full text-xs font-medium">MySQL</span>
-              </div>
-              <div class="flex items-center justify-between pt-4 border-t border-slate-800 text-xs font-bold">
-                <button onclick="openProjectModal('semad')" class="text-cyan-400 hover:text-cyan-300 inline-flex items-center gap-1.5 transition">
-                  <i class="ri-search-eye-line text-sm"></i>
-                  <span>Ver Detalhes</span>
-                </button>
-                <a href="https://github.com/ricardocostadeveloper" target="_blank" rel="noopener" class="text-slate-400 hover:text-white inline-flex items-center gap-1.5 transition">
-                  <i class="ri-github-line text-sm"></i>
-                  <span>GitHub</span>
-                  <i class="ri-external-link-line text-sm"></i>
-                </a>
-              </div>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <!-- TECNOLOGIAS & HABILIDADES COM BENTO GRID -->
+      <!-- 7. TECNOLOGIAS & HABILIDADES -->
       <section id="s-skills" class="py-24 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div class="text-center max-w-3xl mx-auto mb-14">
-            <span class="inline-block px-4 py-1 bg-blue-950/40 border border-blue-500/30 rounded-full text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-3">
+            <span class="inline-block px-4 py-1 bg-blue-100 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-500/30 rounded-full text-xs font-semibold text-blue-700 dark:text-cyan-400 uppercase tracking-wide mb-3">
               Stack Tecnológica
             </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Domínio de <span>Ponta a Ponta</span>
             </h2>
-            <p class="text-slate-400 mt-4 text-base md:text-lg">
-              Conjunto consolidado de tecnologias para arquitetura de software, automação de hardware e produtos digitais.
+            <p class="text-slate-600 dark:text-slate-400 mt-4 text-base md:text-lg">
+              Conjunto consolidado de tecnologias para sites modernos, arquitetura de software e automação de hardware.
             </p>
           </div>
 
           <!-- Caixa Interativa com Descrição Dinâmica -->
-          <div class="p-6 bg-slate-900/60 border border-slate-800 rounded-2xl backdrop-blur-xl mb-10 text-center min-h-[75px] flex items-center justify-center">
-            <p id="tech-detail-text" class="text-cyan-400 font-mono text-sm md:text-base leading-relaxed">
+          <div class="p-6 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl backdrop-blur-xl mb-10 text-center min-h-[75px] flex items-center justify-center shadow-sm dark:shadow-none">
+            <p id="tech-detail-text" class="text-blue-700 dark:text-cyan-400 font-mono text-sm md:text-base leading-relaxed">
               *Passe o cursor ou toque em qualquer tecnologia abaixo para ver os detalhes de arquitetura*
             </p>
           </div>
@@ -822,109 +1161,109 @@
           <!-- Categorias Técnicas em Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <!-- 1. Frontend -->
-            <div class="p-6 bg-slate-900/60 border border-slate-800 rounded-2xl backdrop-blur-xl">
-              <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-slate-800">
-                <i class="ri-layout-4-line text-blue-400 text-xl"></i>
-                <h3 class="text-base font-bold text-white">Frontend Moderno</h3>
+            <div class="p-6 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl backdrop-blur-xl shadow-sm dark:shadow-none">
+              <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <i class="ri-layout-4-line text-blue-600 dark:text-blue-400 text-xl"></i>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Frontend Moderno</h3>
               </div>
               <div class="grid grid-cols-3 gap-3">
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-blue-500 hover:bg-blue-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="nextjs">
-                  <img src="assets/icons/next.svg" alt="Next.js" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">Next.js 15</span>
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-blue-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="nextjs">
+                  <img src="assets/icons/next.svg" alt="Next.js" class="w-8 h-8 object-contain dark:invert-0 invert" />
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Next.js 15</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-blue-500 hover:bg-blue-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="typescript">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-blue-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="typescript">
                   <img src="assets/icons/typescript.svg" alt="TypeScript" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">TypeScript</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">TypeScript</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-blue-500 hover:bg-blue-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="react">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-blue-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="react">
                   <img src="assets/icons/react.svg" alt="React" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">React</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">React</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-blue-500 hover:bg-blue-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="vue">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-blue-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="vue">
                   <img src="assets/icons/vue-9.svg" alt="Vue.js" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">Vue.js</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Vue.js</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-blue-500 hover:bg-blue-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="tailwind">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-blue-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="tailwind">
                   <img src="assets/icons/tailwindcss.svg" alt="Tailwind CSS" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">Tailwind</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Tailwind</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-blue-500 hover:bg-blue-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="js">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-blue-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="js">
                   <img src="assets/icons/javascript.svg" alt="JavaScript" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">JS ES6+</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">JS ES6+</span>
                 </div>
               </div>
             </div>
 
             <!-- 2. Backend & APIs -->
-            <div class="p-6 bg-slate-900/60 border border-slate-800 rounded-2xl backdrop-blur-xl">
-              <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-slate-800">
-                <i class="ri-terminal-box-line text-cyan-400 text-xl"></i>
-                <h3 class="text-base font-bold text-white">Backend & APIs</h3>
+            <div class="p-6 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl backdrop-blur-xl shadow-sm dark:shadow-none">
+              <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <i class="ri-terminal-box-line text-cyan-600 dark:text-cyan-400 text-xl"></i>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Backend & APIs</h3>
               </div>
               <div class="grid grid-cols-3 gap-3">
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-cyan-500 hover:bg-cyan-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="node">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="node">
                   <img src="assets/icons/nodejs-icon.svg" alt="Node.js" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">Node.js</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Node.js</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-cyan-500 hover:bg-cyan-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="nestjs">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="nestjs">
                   <img src="assets/icons/nestjs.svg" alt="NestJS" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">NestJS</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">NestJS</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-cyan-500 hover:bg-cyan-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="laravel">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="laravel">
                   <img src="assets/icons/laravel-2.svg" alt="Laravel" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">Laravel</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Laravel</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-cyan-500 hover:bg-cyan-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="composer">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-cyan-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="composer">
                   <img src="assets/icons/composer.svg" alt="Composer" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">PHP/Comp</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">PHP/Comp</span>
                 </div>
               </div>
             </div>
 
             <!-- 3. Hardware & IoT -->
-            <div class="p-6 bg-slate-900/60 border border-slate-800 rounded-2xl backdrop-blur-xl">
-              <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-slate-800">
-                <i class="ri-broadcast-line text-emerald-400 text-xl"></i>
-                <h3 class="text-base font-bold text-white">Hardware & IoT</h3>
+            <div class="p-6 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl backdrop-blur-xl shadow-sm dark:shadow-none">
+              <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <i class="ri-broadcast-line text-emerald-600 dark:text-emerald-400 text-xl"></i>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Hardware & IoT</h3>
               </div>
               <div class="grid grid-cols-2 gap-3">
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-emerald-500 hover:bg-emerald-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="esp32">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="esp32">
                   <img src="assets/icons/esp32.svg" alt="ESP32" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">ESP32 IoT</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">ESP32 IoT</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-emerald-500 hover:bg-emerald-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="websocket">
-                  <img src="assets/icons/websocket.svg" alt="WebSockets" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">WebSockets</span>
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="websocket">
+                  <img src="assets/icons/websocket.svg" alt="WebSockets" class="w-8 h-8 object-contain dark:invert-0 invert" />
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">WebSockets</span>
                 </div>
               </div>
             </div>
 
             <!-- 4. Dados & DevOps -->
-            <div class="p-6 bg-slate-900/60 border border-slate-800 rounded-2xl backdrop-blur-xl">
-              <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-slate-800">
-                <i class="ri-database-2-line text-indigo-400 text-xl"></i>
-                <h3 class="text-base font-bold text-white">Dados & DevOps</h3>
+            <div class="p-6 bg-white/90 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-2xl backdrop-blur-xl shadow-sm dark:shadow-none">
+              <div class="flex items-center gap-2.5 mb-6 pb-3 border-b border-slate-200 dark:border-slate-800">
+                <i class="ri-database-2-line text-indigo-600 dark:text-indigo-400 text-xl"></i>
+                <h3 class="text-base font-bold text-slate-900 dark:text-white">Dados & DevOps</h3>
               </div>
               <div class="grid grid-cols-3 gap-3">
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-indigo-500 hover:bg-indigo-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="docker">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="docker">
                   <img src="assets/icons/docker.svg" alt="Docker" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">Docker</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Docker</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-indigo-500 hover:bg-indigo-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="prisma">
-                  <img src="assets/icons/prisma.svg" alt="Prisma ORM" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">Prisma</span>
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="prisma">
+                  <img src="assets/icons/prisma.svg" alt="Prisma ORM" class="w-8 h-8 object-contain dark:invert-0 invert" />
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Prisma</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-indigo-500 hover:bg-indigo-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="mysql">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="mysql">
                   <img src="assets/icons/mysql.svg" alt="MySQL" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">MySQL</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">MySQL</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-indigo-500 hover:bg-indigo-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="postgresql">
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="postgresql">
                   <img src="assets/icons/postgresql.svg" alt="PostgreSQL" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">Postgres</span>
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Postgres</span>
                 </div>
-                <div class="skill-hover-card p-3 bg-slate-800/40 border border-slate-800 hover:border-indigo-500 hover:bg-indigo-950/30 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="github">
-                  <img src="assets/icons/github.svg" alt="GitHub" class="w-8 h-8 object-contain" />
-                  <span class="text-[11px] font-semibold text-slate-300">Git/CI-CD</span>
+                <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="github">
+                  <img src="assets/icons/github.svg" alt="GitHub" class="w-8 h-8 object-contain dark:invert-0 invert" />
+                  <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Git/CI-CD</span>
                 </div>
               </div>
             </div>
@@ -932,102 +1271,131 @@
         </div>
       </section>
 
-      <!-- SERVIÇOS & CONSULTORIA DE ALTO NÍVEL -->
-      <section id="s-services" class="py-24 bg-slate-950/40 border-y border-white/5 relative">
+      <!-- 8. QUEM SOMOS (POSICIONADO NO FINAL, ANTES DO CONTATO) -->
+      <section id="s-about" class="py-24 bg-slate-100/70 dark:bg-slate-950/40 border-y border-slate-200 dark:border-white/5 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="text-center max-w-3xl mx-auto mb-14">
-            <span class="inline-block px-4 py-1 bg-blue-950/40 border border-blue-500/30 rounded-full text-xs font-semibold text-cyan-400 uppercase tracking-wide mb-3">
-              Capacidades & Serviços
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="inline-block px-4 py-1 bg-blue-100 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-500/30 rounded-full text-xs font-semibold text-blue-700 dark:text-cyan-400 uppercase tracking-wide mb-3">
+              Quem Somos • Engenharia & Solidez
             </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
-              Como Posso <span>Gerar Valor</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+              A Força de uma <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600 dark:from-blue-400 dark:to-cyan-400">Dupla Formação</span>
             </h2>
-            <p class="text-slate-400 mt-4 text-base md:text-lg">
-              Soluções completas de engenharia para corporações, startups e plantas industriais.
+            <p class="text-slate-600 dark:text-slate-400 mt-4 text-base md:text-lg">
+              Unindo a profundidade da Engenharia da Computação à cultura de prevenção de falhas e controle estatístico da Gestão da Qualidade.
             </p>
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div class="p-6 bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between">
+          <!-- Bento Grid Layout -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <!-- Card Principal (8 Colunas) -->
+            <div class="md:col-span-8 p-8 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between shadow-sm dark:shadow-none">
               <div>
-                <div class="w-12 h-12 rounded-xl bg-blue-950/60 border border-blue-500/30 flex items-center justify-center mb-6 text-blue-400 shadow-lg shadow-blue-500/10">
-                  <i class="ri-code-s-slash-line text-2xl"></i>
+                <div class="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-3 flex items-center gap-2">
+                  <i class="ri-graduation-cap-fill text-blue-600 dark:text-cyan-400 text-lg"></i>
+                  <span>Formação Acadêmica Diferenciada</span>
                 </div>
-                <h3 class="text-lg font-bold text-white mb-2">Desenvolvimento Full Stack</h3>
-                <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                  Construção de aplicações completas, desde a modelagem de banco de dados e APIs REST até interfaces modernas em Next.js e React.
+                <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white mb-4">
+                  Engenharia da Computação (FUCAPI) & Gestão da Qualidade (Martha Falcão)
+                </h3>
+                <p class="text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                  Com mais de 8 anos de carreira comprovada, nossa atuação transcende o desenvolvimento tradicional: projetamos sites e arquiteturas com mentalidade de tolerância zero a falhas.
+                  Transitamos naturalmente da integração física de microcontroladores (ESP32) no chão de fábrica da multinacional Visteon até a engenharia de sites de alta conversão e plataformas públicas com milhares de usuários.
                 </p>
               </div>
-              <ul class="space-y-2 text-xs text-slate-400 pt-4 border-t border-slate-800">
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> Arquitetura tipada em TypeScript</li>
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> Autenticação segura JWT HttpOnly</li>
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> UI responsiva e componentizada</li>
-              </ul>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800">
+                <div class="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
+                  <i class="ri-checkbox-circle-fill text-blue-600 dark:text-cyan-400 text-base flex-shrink-0 mt-0.5"></i>
+                  <span>Metodologias Lean, Poka-Yoke (prevenção de erros) e auditoria de processos.</span>
+                </div>
+                <div class="flex items-start gap-3 text-sm text-slate-600 dark:text-slate-300">
+                  <i class="ri-checkbox-circle-fill text-blue-600 dark:text-cyan-400 text-base flex-shrink-0 mt-0.5"></i>
+                  <span>Sistemas distribuídos, sites rápidos e telemetria em tempo real.</span>
+                </div>
+              </div>
             </div>
 
-            <div class="p-6 bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between">
+            <!-- Card Indústria 4.0 (4 Colunas) -->
+            <div class="md:col-span-4 p-8 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between shadow-sm dark:shadow-none">
               <div>
-                <div class="w-12 h-12 rounded-xl bg-cyan-950/60 border border-cyan-500/30 flex items-center justify-center mb-6 text-cyan-400 shadow-lg shadow-cyan-500/10">
-                  <i class="ri-cpu-line text-2xl"></i>
+                <div class="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-3 flex items-center gap-2">
+                  <i class="ri-building-4-line text-blue-600 dark:text-cyan-400 text-lg"></i>
+                  <span>Indústria 4.0</span>
                 </div>
-                <h3 class="text-lg font-bold text-white mb-2">Indústria 4.0 & IoT</h3>
-                <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                  Conexão entre o mundo físico do chão de fábrica e sistemas de informação digital em tempo real.
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3">IoT em Chão de Fábrica</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                  Integração de hardware industrial (ESP32) via WebSockets com Laravel/Vue para bloquear erros no processo SMT e sistemas Andon com telemetria visual.
                 </p>
               </div>
-              <ul class="space-y-2 text-xs text-slate-400 pt-4 border-t border-slate-800">
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> Sistemas Poka-Yoke anti-erro</li>
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> Integração de microcontroladores ESP32</li>
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> WebSockets de baixa latência</li>
-              </ul>
+              <div class="inline-block px-3 py-1 bg-slate-100 dark:bg-slate-800/80 rounded-full text-xs font-medium text-slate-700 dark:text-slate-300 self-start border border-slate-200 dark:border-slate-700">
+                Visteon Amazonas
+              </div>
             </div>
 
-            <div class="p-6 bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between">
+            <!-- Card Frontend Avançado (4 Colunas) -->
+            <div class="md:col-span-4 p-8 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between shadow-sm dark:shadow-none">
               <div>
-                <div class="w-12 h-12 rounded-xl bg-emerald-950/60 border border-emerald-500/30 flex items-center justify-center mb-6 text-emerald-400 shadow-lg shadow-emerald-500/10">
-                  <i class="ri-shopping-cart-2-line text-2xl"></i>
+                <div class="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-3 flex items-center gap-2">
+                  <i class="ri-reactjs-line text-blue-600 dark:text-cyan-400 text-lg"></i>
+                  <span>Frontend Moderno</span>
                 </div>
-                <h3 class="text-lg font-bold text-white mb-2">E-Commerce & Plataformas</h3>
-                <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                  Criação de lojas virtuais e catálogos de alta performance com foco em usabilidade, SEO e conversão.
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Next.js 15 & React</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                  Interfaces fluidas a 60 FPS com TypeScript estrito, Framer Motion, Tailwind CSS, temas Claro/Escuro e autenticação JWT em cookies HttpOnly seguros.
                 </p>
               </div>
-              <ul class="space-y-2 text-xs text-slate-400 pt-4 border-t border-slate-800">
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> Catálogos com busca dinâmica</li>
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> Canais de venda integrados</li>
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> Alta velocidade e SEO técnico</li>
-              </ul>
+              <div class="inline-block px-3 py-1 bg-slate-100 dark:bg-slate-800/80 rounded-full text-xs font-medium text-slate-700 dark:text-slate-300 self-start border border-slate-200 dark:border-slate-700">
+                App Router • Server Actions
+              </div>
             </div>
 
-            <div class="p-6 bg-slate-900/60 border border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between">
+            <!-- Card Backend & Cloud (4 Colunas) -->
+            <div class="md:col-span-4 p-8 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between shadow-sm dark:shadow-none">
               <div>
-                <div class="w-12 h-12 rounded-xl bg-violet-950/60 border border-violet-500/30 flex items-center justify-center mb-6 text-violet-400 shadow-lg shadow-violet-500/10">
-                  <i class="ri-loop-right-line text-2xl"></i>
+                <div class="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-3 flex items-center gap-2">
+                  <i class="ri-server-line text-blue-600 dark:text-cyan-400 text-lg"></i>
+                  <span>Backend Escalável</span>
                 </div>
-                <h3 class="text-lg font-bold text-white mb-2">Modernização & Otimização</h3>
-                <p class="text-sm text-slate-300 leading-relaxed mb-6">
-                  Migração segura de sistemas legados para tecnologias modernas, garantindo estabilidade e escalabilidade contínua.
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Node.js, NestJS & Laravel</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                  APIs REST robustas, modelagem com Prisma ORM, conteinerização com Docker, arquitetura modular e bancos relacionais MySQL/PostgreSQL otimizados.
                 </p>
               </div>
-              <ul class="space-y-2 text-xs text-slate-400 pt-4 border-t border-slate-800">
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> Refatoração de legados PHP</li>
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> Otimização de queries MySQL/Postgres</li>
-                <li class="flex items-center gap-1.5"><span class="text-cyan-400">▹</span> Conteinerização com Docker</li>
-              </ul>
+              <div class="inline-block px-3 py-1 bg-slate-100 dark:bg-slate-800/80 rounded-full text-xs font-medium text-slate-700 dark:text-slate-300 self-start border border-slate-200 dark:border-slate-700">
+                Alta Confiabilidade • Clean Code
+              </div>
+            </div>
+
+            <!-- Card E-Commerce & Negócio (4 Colunas) -->
+            <div class="md:col-span-4 p-8 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-blue-500/40 rounded-3xl backdrop-blur-xl transition duration-300 flex flex-col justify-between shadow-sm dark:shadow-none">
+              <div>
+                <div class="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400 mb-3 flex items-center gap-2">
+                  <i class="ri-shopping-cart-2-line text-blue-600 dark:text-cyan-400 text-lg"></i>
+                  <span>E-Commerce & Vendas</span>
+                </div>
+                <h4 class="text-xl font-bold text-slate-900 dark:text-white mb-3">Tech Automação Brasil</h4>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-6">
+                  Plataforma completa em produção com catálogo industrial e fluxo de vendas para componentes, sensores e materiais elétricos no Brasil.
+                </p>
+              </div>
+              <div class="inline-block px-3 py-1 bg-slate-100 dark:bg-slate-800/80 rounded-full text-xs font-medium text-slate-700 dark:text-slate-300 self-start border border-slate-200 dark:border-slate-700">
+                Em Produção
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- CALL TO ACTION / CONTATO DIRETO -->
+      <!-- 9. CALL TO ACTION / CONTATO DIRETO -->
       <section id="s-contact" class="py-24 relative">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div class="p-8 sm:p-14 bg-gradient-to-br from-slate-900/90 to-slate-950/90 border border-blue-500/30 rounded-3xl text-center relative overflow-hidden shadow-2xl">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-              Pronto para elevar o nível técnico do seu projeto?
+          <div class="p-8 sm:p-14 bg-white dark:bg-gradient-to-br dark:from-slate-900/90 dark:to-slate-950/90 border border-slate-200 dark:border-blue-500/30 rounded-3xl text-center relative overflow-hidden shadow-xl dark:shadow-2xl">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">
+              Pronto para tirar seu site ou sistema do papel?
             </h2>
-            <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
-              Estou aberto a novas oportunidades profissionais como Engenheiro Full Stack Sênior, projetos em Indústria 4.0 e consultorias de software escalável.
+            <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-10 leading-relaxed">
+              Fale diretamente pelo WhatsApp para orçamento rápido, consultoria de arquitetura ou contratação como Engenheiro Full Stack.
             </p>
 
             <div class="flex flex-wrap items-center justify-center gap-4">
@@ -1047,15 +1415,15 @@
                 rel="noopener"
                 class="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-full shadow-lg shadow-blue-600/30 transition transform hover:-translate-y-0.5"
               >
-                <i class="ri-linkedin-box-line text-xl text-blue-300"></i>
+                <i class="ri-linkedin-box-line text-xl text-blue-200"></i>
                 <span>Conectar no LinkedIn</span>
               </a>
 
               <button
                 onclick="copyEmail('ricardocunhacosta@gmail.com')"
-                class="inline-flex items-center gap-2 px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-full font-semibold transition"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-full font-semibold transition cursor-pointer"
               >
-                <i class="ri-file-copy-line text-xl text-cyan-400"></i>
+                <i class="ri-file-copy-line text-xl text-blue-600 dark:text-cyan-400"></i>
                 <span>Copiar E-mail</span>
               </button>
 
@@ -1063,9 +1431,9 @@
                 href="https://github.com/ricardocostadeveloper"
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-2 px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-full font-semibold transition"
+                class="inline-flex items-center gap-2 px-6 py-3 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 rounded-full font-semibold transition"
               >
-                <i class="ri-github-line text-xl text-slate-300"></i>
+                <i class="ri-github-line text-xl text-slate-700 dark:text-slate-300"></i>
                 <span>GitHub</span>
               </a>
             </div>
@@ -1075,21 +1443,22 @@
     </main>
 
     <!-- FOOTER -->
-    <footer class="py-8 border-t border-white/10 relative z-10 bg-[#05070d]">
+    <footer class="py-8 border-t border-slate-200 dark:border-white/10 relative z-10 bg-white dark:bg-[#05070d]">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3">
           <img src="assets/image/cubo.png" alt="Ícone Ricardo Costa" class="w-6 h-6 object-contain" />
-          <p class="text-xs text-slate-400">© 2026 Ricardo Cunha Costa. Todos os direitos reservados.</p>
+          <p class="text-xs text-slate-500 dark:text-slate-400">© 2026 Ricardo Cunha Costa. Todos os direitos reservados.</p>
         </div>
 
-        <div class="flex items-center gap-6 text-xs text-slate-400">
-          <a href="#s-home" class="hover:text-white transition">Início</a>
-          <a href="#s-about" class="hover:text-white transition">Sobre</a>
-          <a href="#s-experience" class="hover:text-white transition">Experiência</a>
-          <a href="#s-projects" class="hover:text-white transition">Projetos</a>
-          <a href="#s-skills" class="hover:text-white transition">Stack</a>
-          <a href="https://github.com/ricardocostadeveloper" target="_blank" rel="noopener" class="hover:text-white transition">GitHub</a>
-          <a href="https://www.linkedin.com/in/ricardo-cunha-costa/" target="_blank" rel="noopener" class="hover:text-white transition">LinkedIn</a>
+        <div class="flex flex-wrap items-center justify-center gap-5 text-xs text-slate-500 dark:text-slate-400">
+          <a href="#s-home" class="hover:text-slate-900 dark:hover:text-white transition">Início</a>
+          <a href="#s-projects" class="hover:text-slate-900 dark:hover:text-white transition">Sites</a>
+          <a href="#s-services" class="hover:text-slate-900 dark:hover:text-white transition">Serviços</a>
+          <a href="#s-packages" class="hover:text-slate-900 dark:hover:text-white transition">Pacotes</a>
+          <a href="#s-testimonials" class="hover:text-slate-900 dark:hover:text-white transition">Feedback</a>
+          <a href="#s-about" class="hover:text-slate-900 dark:hover:text-white transition">Quem Somos</a>
+          <a href="https://github.com/ricardocostadeveloper" target="_blank" rel="noopener" class="hover:text-slate-900 dark:hover:text-white transition">GitHub</a>
+          <a href="https://www.linkedin.com/in/ricardo-cunha-costa/" target="_blank" rel="noopener" class="hover:text-slate-900 dark:hover:text-white transition">LinkedIn</a>
         </div>
       </div>
     </footer>
@@ -1097,7 +1466,7 @@
     <!-- MODAL DE DETALHES TÉCNICOS DOS PROJETOS -->
     <div id="project-modal" class="modal-overlay" aria-hidden="true" role="dialog">
       <div class="modal-container">
-        <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800/80 border border-slate-700 text-slate-300 hover:text-white flex items-center justify-center transition" aria-label="Fechar Modal">
+        <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition cursor-pointer" aria-label="Fechar Modal">
           <i class="ri-close-line text-xl"></i>
         </button>
         <div id="modal-project-content"></div>
@@ -1105,8 +1474,8 @@
     </div>
 
     <!-- TOAST DE NOTIFICAÇÃO DE CÓPIA -->
-    <div id="copy-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-3.5 bg-slate-900/95 border border-emerald-500/40 text-white rounded-2xl shadow-2xl backdrop-blur-xl transition-all">
-      <i class="ri-checkbox-circle-fill text-emerald-400 text-lg"></i>
+    <div id="copy-toast" class="fixed bottom-6 right-6 z-50 hidden items-center gap-3 px-5 py-3.5 bg-white dark:bg-slate-900/95 border border-emerald-500/40 text-slate-900 dark:text-white rounded-2xl shadow-2xl backdrop-blur-xl transition-all">
+      <i class="ri-checkbox-circle-fill text-emerald-600 dark:text-emerald-400 text-lg"></i>
       <span class="text-xs font-semibold">E-mail copiado para a área de transferência!</span>
     </div>
 
