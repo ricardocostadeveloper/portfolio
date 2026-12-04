@@ -89,7 +89,37 @@
     <title>Ricardo Cunha Costa // Sites Profissionais, Full Stack & Indústria 4.0</title>
   </head>
 
-  <body class="bg-slate-50 dark:bg-[#05070d] text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-600 selection:text-white relative transition-colors duration-300">
+  <body class="bg-slate-50 dark:bg-[#05070d] text-slate-900 dark:text-slate-100 font-sans selection:bg-blue-600 selection:text-white relative transition-colors duration-300 overflow-hidden">
+    <!-- PRELOADER CINEMATOGRÁFICO DE ENTRADA (~3s) -->
+    <div id="intro-preloader" aria-label="Carregando portfólio Ricardo Costa">
+      <div class="flex flex-col items-center px-6 text-center">
+        <div class="flex items-center gap-4 sm:gap-5">
+          <div class="preloader-logo-ring w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-blue-500/10 border border-blue-500/40 flex items-center justify-center">
+            <img
+              src="assets/image/cubo.png"
+              alt="Logo Ricardo Costa"
+              class="w-11 h-11 sm:w-14 sm:h-14 object-contain drop-shadow-[0_0_16px_rgba(59,130,246,0.75)]"
+            />
+          </div>
+          <div class="text-left">
+            <h1 class="preloader-name-reveal text-3xl sm:text-5xl font-extrabold tracking-tight">
+              RICARDO <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400">COSTA</span>
+            </h1>
+            <p class="preloader-sub-reveal text-[11px] sm:text-xs font-mono tracking-[0.28em] text-cyan-600 dark:text-cyan-400 font-semibold uppercase mt-1">
+              Full Stack &amp; Web Studio
+            </p>
+          </div>
+        </div>
+
+        <div class="preloader-progress-track">
+          <div id="preloader-progress-fill" class="preloader-progress-fill"></div>
+        </div>
+        <span class="mt-3 text-[11px] font-mono tracking-widest uppercase text-slate-500 dark:text-slate-400">
+          Inicializando experiência...
+        </span>
+      </div>
+    </div>
+
     <!-- Barra de Progresso no Scroll -->
     <div id="scroll-progress-bar"></div>
 
@@ -350,6 +380,35 @@
           </div>
         </div>
       </section>
+
+      <!-- FAIXA CINÉTICA DE TELEMETRIA / STACK (ESTILO MOTORSPORT) -->
+      <div class="relative z-10 py-4 bg-white/80 dark:bg-[#070b14]/90 border-y border-slate-200 dark:border-white/10 backdrop-blur-md">
+        <div class="kinetic-marquee-wrapper">
+          <div class="kinetic-marquee-track font-mono text-xs sm:text-sm font-bold tracking-widest uppercase text-slate-600 dark:text-slate-300">
+            <span class="flex items-center gap-3"><i class="ri-flashlight-fill text-blue-600 dark:text-cyan-400"></i> SITES DE ALTA CONVERSÃO</span>
+            <span class="text-slate-300 dark:text-slate-700">//</span>
+            <span class="flex items-center gap-3"><i class="ri-reactjs-line text-blue-600 dark:text-cyan-400"></i> NEXT.JS 15 &amp; TYPESCRIPT</span>
+            <span class="text-slate-300 dark:text-slate-700">//</span>
+            <span class="flex items-center gap-3"><i class="ri-cpu-line text-emerald-600 dark:text-emerald-400"></i> INDÚSTRIA 4.0 &amp; ESP32 IOT</span>
+            <span class="text-slate-300 dark:text-slate-700">//</span>
+            <span class="flex items-center gap-3"><i class="ri-shopping-bag-3-line text-blue-600 dark:text-cyan-400"></i> E-COMMERCE &amp; SISTEMAS WEB</span>
+            <span class="text-slate-300 dark:text-slate-700">//</span>
+            <span class="flex items-center gap-3"><i class="ri-speed-up-line text-cyan-600 dark:text-cyan-400"></i> PERFORMANCE 99+ CORE WEB VITALS</span>
+            <span class="text-slate-300 dark:text-slate-700">//</span>
+            <!-- Duplicado para loop contínuo sem cortes -->
+            <span class="flex items-center gap-3"><i class="ri-flashlight-fill text-blue-600 dark:text-cyan-400"></i> SITES DE ALTA CONVERSÃO</span>
+            <span class="text-slate-300 dark:text-slate-700">//</span>
+            <span class="flex items-center gap-3"><i class="ri-reactjs-line text-blue-600 dark:text-cyan-400"></i> NEXT.JS 15 &amp; TYPESCRIPT</span>
+            <span class="text-slate-300 dark:text-slate-700">//</span>
+            <span class="flex items-center gap-3"><i class="ri-cpu-line text-emerald-600 dark:text-emerald-400"></i> INDÚSTRIA 4.0 &amp; ESP32 IOT</span>
+            <span class="text-slate-300 dark:text-slate-700">//</span>
+            <span class="flex items-center gap-3"><i class="ri-shopping-bag-3-line text-blue-600 dark:text-cyan-400"></i> E-COMMERCE &amp; SISTEMAS WEB</span>
+            <span class="text-slate-300 dark:text-slate-700">//</span>
+            <span class="flex items-center gap-3"><i class="ri-speed-up-line text-cyan-600 dark:text-cyan-400"></i> PERFORMANCE 99+ CORE WEB VITALS</span>
+            <span class="text-slate-300 dark:text-slate-700">//</span>
+          </div>
+        </div>
+      </div>
 
       <!-- 2. VITRINE VISUAL DE SITES & PROJETOS REALIZADOS -->
       <section id="s-projects" class="py-24 bg-slate-100/70 dark:bg-slate-950/40 border-y border-slate-200 dark:border-white/5 relative">
@@ -803,47 +862,47 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-stretch">
-            <!-- Pacote 1: Landing Page -->
-            <div class="flex flex-col justify-between p-8 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm dark:shadow-none hover:border-blue-500/40 transition">
+            <!-- Pacote 1: Página Básica / Landing Page -->
+            <div class="flex flex-col justify-between p-8 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm dark:shadow-none hover:border-emerald-500/40 transition">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Essencial</span>
-                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Prazo: ~7 dias</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30">Conversão Direta</span>
+                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">4 a 8 dias úteis</span>
                 </div>
-                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">Landing Page Profissional</h3>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">1. Página Básica / Landing Page</h3>
                 <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
-                  Ideal para profissionais liberais, campanhas de tráfego pago e captação rápida de leads no WhatsApp.
+                  Foco exclusivo em conversão direta para um serviço, produto pontual ou campanha de tráfego pago (One-Page).
                 </p>
 
                 <div class="mb-6 pb-6 border-b border-slate-200 dark:border-slate-800">
-                  <span class="text-xs text-slate-500 dark:text-slate-400 block">A partir de</span>
-                  <div class="flex items-baseline gap-1 mt-1">
-                    <span class="text-sm font-bold text-slate-600 dark:text-slate-300">R$</span>
-                    <span class="text-4xl font-extrabold text-slate-900 dark:text-white">1.200</span>
-                    <span class="text-xs text-slate-500 dark:text-slate-400 ml-1">projeto único</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400 block">Faixa de Investimento</span>
+                  <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">R$ 800</span>
+                    <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">a</span>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-emerald-600 dark:text-emerald-400">R$ 2.200</span>
                   </div>
                 </div>
 
                 <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8">
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Página única de alta conversão (até 6 seções)</span></li>
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Design 100% responsivo (Celular e Desktop)</span></li>
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Botão flutuante & links diretos para WhatsApp</span></li>
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>SEO básico + Certificado SSL + Publicação</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Dobra de impacto (Hero CTA), prova social, benefícios e FAQ</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Carregamento ultra-rápido (&lt; 2s) e 100% responsivo</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Integração com Pixel, Analytics e botão direto WhatsApp</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Sem necessidade de banco de dados ou autenticação</span></li>
                 </ul>
               </div>
 
               <a
-                href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Tenho%20interesse%20no%20pacote%20Landing%20Page%20Profissional%20(R$%201.200)."
+                href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Tenho%20interesse%20no%20pacote%20Página%20Básica%20/%20Landing%20Page%20(R$%20800%20a%20R$%202.200)."
                 target="_blank"
                 rel="noopener"
-                class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-blue-600 dark:hover:bg-blue-600 text-white font-bold text-sm transition"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 dark:hover:bg-emerald-600 text-white font-bold text-sm transition"
               >
-                <span>Contratar Landing Page</span>
+                <span>Orçar Landing Page</span>
                 <i class="ri-arrow-right-line"></i>
               </a>
             </div>
 
-            <!-- Pacote 2: Site Institucional (Destaque) -->
+            <!-- Pacote 2: Site Institucional Corporativo (Destaque) -->
             <div class="flex flex-col justify-between p-8 bg-white dark:bg-slate-900/90 border-2 border-blue-600 dark:border-blue-500 rounded-3xl shadow-xl shadow-blue-600/10 relative transform lg:-translate-y-2">
               <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-xs font-extrabold uppercase tracking-wider shadow-md">
                 Mais Escolhido
@@ -851,81 +910,184 @@
 
               <div>
                 <div class="flex items-center justify-between mb-4 mt-1">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-blue-500/30">Profissional</span>
-                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Prazo: 10–15 dias</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-cyan-300 border border-blue-200 dark:border-blue-500/30">Autoridade & SEO</span>
+                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">15 a 30 dias úteis</span>
                 </div>
-                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">Site Institucional Completo</h3>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">2. Site Institucional Corporativo</h3>
                 <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
-                  Para empresas e marcas que buscam autoridade digital, vitrine de serviços, tema claro/escuro e SEO avançado.
+                  Construção de autoridade, catálogo institucional estruturado (4 a 8 páginas) e posicionamento orgânico no Google.
                 </p>
 
                 <div class="mb-6 pb-6 border-b border-slate-200 dark:border-slate-800">
-                  <span class="text-xs text-slate-500 dark:text-slate-400 block">A partir de</span>
-                  <div class="flex items-baseline gap-1 mt-1">
-                    <span class="text-sm font-bold text-blue-600 dark:text-cyan-400">R$</span>
-                    <span class="text-4xl font-extrabold text-slate-900 dark:text-white">2.400</span>
-                    <span class="text-xs text-slate-500 dark:text-slate-400 ml-1">projeto único</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400 block">Faixa de Investimento</span>
+                  <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">R$ 2.500</span>
+                    <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">a</span>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-blue-600 dark:text-cyan-400">R$ 5.000</span>
                   </div>
                 </div>
 
                 <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8">
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Estrutura multipágina ou seções completas</span></li>
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Seletor de Tema Claro / Escuro personalizado</span></li>
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Vitrine de projetos, serviços, pacotes e feedback</span></li>
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Otimização Core Web Vitals (Nota 95+ Performance)</span></li>
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>30 dias de suporte técnico pós-entrega</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>4 a 8 páginas (Home, Quem Somos, Serviços, Blog, Contato)</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Painel CMS intuitivo para editar textos e imagens sem código</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Formulários segmentados, Maps, CRM básico e Newsletters</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>SEO avançado, Certificado SSL e conformidade LGPD</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-blue-600 dark:text-cyan-400 font-bold mt-0.5"></i><span>Tema Claro / Escuro & performance Core Web Vitals</span></li>
                 </ul>
               </div>
 
               <a
-                href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Quero%20contratar%20o%20pacote%20Site%20Institucional%20Completo%20(R$%202.400)."
+                href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Quero%20contratar%20o%20pacote%20Site%20Institucional%20Corporativo%20(R$%202.500%20a%20R$%205.000)."
                 target="_blank"
                 rel="noopener"
                 class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition"
               >
                 <i class="ri-whatsapp-line text-lg"></i>
-                <span>Quero Este Pacote</span>
+                <span>Orçar Site Institucional</span>
               </a>
             </div>
 
-            <!-- Pacote 3: E-Commerce / Sistema Sob Medida -->
-            <div class="flex flex-col justify-between p-8 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm dark:shadow-none hover:border-cyan-500/40 transition">
+            <!-- Pacote 3: Sistemas Web & Plataformas Sob Medida -->
+            <div class="flex flex-col justify-between p-8 bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-sm dark:shadow-none hover:border-violet-500/40 transition">
               <div>
                 <div class="flex items-center justify-between mb-4">
-                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30">Sob Medida</span>
-                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Prazo: 20–35 dias</span>
+                  <span class="px-3 py-1 rounded-full text-xs font-bold bg-violet-50 dark:bg-violet-950/50 text-violet-700 dark:text-violet-300 border border-violet-200 dark:border-violet-500/30">Sob Medida / SaaS</span>
+                  <span class="text-xs font-mono text-slate-500 dark:text-slate-400">30 a 75 dias úteis</span>
                 </div>
-                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">E-Commerce & Sistema Web</h3>
+                <h3 class="text-xl font-extrabold text-slate-900 dark:text-white mb-2">3. Sistemas Web & Plataformas</h3>
                 <p class="text-sm text-slate-600 dark:text-slate-400 mb-6">
-                  Para lojas virtuais completas, painéis administrativos, integrações via API, bancos de dados e soluções corporativas.
+                  Automação operacional, regras de negócio, portais de autoatendimento, e-commerces complexos, dashboards e SaaS/MVP.
                 </p>
 
                 <div class="mb-6 pb-6 border-b border-slate-200 dark:border-slate-800">
-                  <span class="text-xs text-slate-500 dark:text-slate-400 block">Investimento a partir de</span>
-                  <div class="flex items-baseline gap-1 mt-1">
-                    <span class="text-sm font-bold text-slate-600 dark:text-slate-300">R$</span>
-                    <span class="text-4xl font-extrabold text-slate-900 dark:text-white">4.500</span>
-                    <span class="text-xs text-slate-500 dark:text-slate-400 ml-1">sob escopo</span>
+                  <span class="text-xs text-slate-500 dark:text-slate-400 block">Faixa de Investimento</span>
+                  <div class="flex items-baseline gap-1.5 mt-1">
+                    <span class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">R$ 5.000</span>
+                    <span class="text-sm font-semibold text-slate-500 dark:text-slate-400">a</span>
+                    <span class="text-2xl sm:text-3xl font-extrabold text-violet-600 dark:text-violet-400">R$ 10.000+</span>
                   </div>
                 </div>
 
                 <ul class="space-y-3 text-sm text-slate-600 dark:text-slate-300 mb-8">
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Arquitetura Full Stack (Next.js, Node.js ou Laravel)</span></li>
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Catálogo, carrinho, checkout ou dashboard próprio</span></li>
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Banco de dados MySQL/PostgreSQL + Autenticação</span></li>
-                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-emerald-600 dark:text-emerald-400 font-bold mt-0.5"></i><span>Deploy em Docker / Cloud com suporte dedicado</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-violet-600 dark:text-violet-400 font-bold mt-0.5"></i><span>Autenticação & Controle de Acesso RBAC (Admin, Gerente, Operador)</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-violet-600 dark:text-violet-400 font-bold mt-0.5"></i><span>Banco de Dados Relacional Estruturado (SQL) dedicado</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-violet-600 dark:text-violet-400 font-bold mt-0.5"></i><span>Dashboards interativos e exportação PDF / Excel</span></li>
+                  <li class="flex items-start gap-2.5"><i class="ri-check-line text-violet-600 dark:text-violet-400 font-bold mt-0.5"></i><span>Integrações via APIs (Pix/Cartão, Webhooks, ERP) em Sprints</span></li>
                 </ul>
               </div>
 
               <a
-                href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Gostaria%20de%20um%20orçamento%20para%20E-Commerce%20ou%20Sistema%20Sob%20Medida."
+                href="https://wa.me/5592988141813?text=Olá%20Ricardo!%20Gostaria%20de%20um%20orçamento%20para%20Sistema%20Web%20Sob%20Medida%20(R$%205.000%20a%20R$%2010.000+)."
                 target="_blank"
                 rel="noopener"
-                class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-emerald-600 dark:hover:bg-emerald-600 text-white font-bold text-sm transition"
+                class="w-full inline-flex items-center justify-center gap-2 py-3 px-6 rounded-full bg-slate-900 dark:bg-slate-800 hover:bg-violet-600 dark:hover:bg-violet-600 text-white font-bold text-sm transition"
               >
-                <span>Solicitar Proposta</span>
+                <span>Solicitar Proposta Técnica</span>
                 <i class="ri-arrow-right-line"></i>
               </a>
+            </div>
+          </div>
+
+          <!-- Matriz Comparativa Técnica -->
+          <div class="mt-14 bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm dark:shadow-none">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
+              <div>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-blue-600 dark:text-cyan-400">Parâmetros Comerciais</span>
+                <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white mt-1">Matriz Comparativa Técnica</h3>
+              </div>
+              <span class="text-xs text-slate-500 dark:text-slate-400">Compare escopo, banco de dados, integrações e prazo</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 uppercase font-mono text-[11px]">
+                    <th class="py-3 pr-4">Característica</th>
+                    <th class="py-3 px-4">Landing Page</th>
+                    <th class="py-3 px-4 text-blue-600 dark:text-cyan-400">Site Institucional</th>
+                    <th class="py-3 pl-4">Sistema Web Sob Medida</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200/70 dark:divide-slate-800/70 text-slate-700 dark:text-slate-300">
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">Volume de Telas</td>
+                    <td class="py-3 px-4">1 página (rolagem contínua)</td>
+                    <td class="py-3 px-4">4 a 8 páginas estruturadas</td>
+                    <td class="py-3 pl-4">Telas modulares sob demanda</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">Gestão de Conteúdo</td>
+                    <td class="py-3 px-4">Estático / simples</td>
+                    <td class="py-3 px-4">CMS completo (Headless / WP)</td>
+                    <td class="py-3 pl-4">Painel operacional customizado</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">Banco de Dados</td>
+                    <td class="py-3 px-4">Inexistente (apenas envio)</td>
+                    <td class="py-3 px-4">Tabelas padrão do CMS</td>
+                    <td class="py-3 pl-4">Banco Relacional Dedicado (SQL)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">Regras de Negócio</td>
+                    <td class="py-3 px-4">Nenhuma (apresentação)</td>
+                    <td class="py-3 px-4">Básicas (formulários, filtros)</td>
+                    <td class="py-3 pl-4">Complexas (fluxos, cálculos, aprovações)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">Controle de Acessos</td>
+                    <td class="py-3 px-4">Não possui</td>
+                    <td class="py-3 px-4">Apenas edição do site</td>
+                    <td class="py-3 pl-4">Múltiplos papéis e restrições (RBAC)</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">Integrações</td>
+                    <td class="py-3 px-4">Pixel, Analytics, WhatsApp</td>
+                    <td class="py-3 px-4">Maps, CRM básico, Newsletters</td>
+                    <td class="py-3 pl-4">APIs, Pagamentos, Webhooks, ERPs</td>
+                  </tr>
+                  <tr>
+                    <td class="py-3 pr-4 font-semibold text-slate-900 dark:text-white">Prazo Estimado</td>
+                    <td class="py-3 px-4 font-mono">4 a 8 dias úteis</td>
+                    <td class="py-3 px-4 font-mono">15 a 30 dias úteis</td>
+                    <td class="py-3 pl-4 font-mono">30 a 75 dias úteis</td>
+                  </tr>
+                  <tr class="bg-slate-50/80 dark:bg-slate-800/30 font-bold">
+                    <td class="py-3.5 pr-4 text-slate-900 dark:text-white">Faixa de Investimento</td>
+                    <td class="py-3.5 px-4 text-emerald-600 dark:text-emerald-400">R$ 800 – R$ 2.200</td>
+                    <td class="py-3.5 px-4 text-blue-600 dark:text-cyan-400">R$ 2.500 – R$ 5.000</td>
+                    <td class="py-3.5 pl-4 text-violet-600 dark:text-violet-400">R$ 5.000 – R$ 10.000+</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Como Modular o Preço -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8 pt-8 border-t border-slate-200 dark:border-slate-800">
+              <div class="p-5 rounded-2xl bg-emerald-50/60 dark:bg-emerald-950/20 border border-emerald-200/80 dark:border-emerald-500/20">
+                <h4 class="text-sm font-extrabold text-emerald-700 dark:text-emerald-400 flex items-center gap-2 mb-3">
+                  <i class="ri-arrow-down-circle-line text-lg"></i>
+                  <span>Fatores que Viabilizam Preços Menores</span>
+                </h4>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                  <li><strong>Conteúdo Fornecido:</strong> Textos redigidos, logotipo em vetor e fotos de alta resolução prontos.</li>
+                  <li><strong>Escopo em MVP:</strong> Foco nas funcionalidades essenciais na fase 1.</li>
+                  <li><strong>Componentes Consolidados:</strong> Uso de frameworks e UI kits modernos.</li>
+                  <li><strong>Fluxos Padrão:</strong> Menor quantidade de regras ou aprovações manuais complexas.</li>
+                </ul>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-rose-50/60 dark:bg-rose-950/20 border border-rose-200/80 dark:border-rose-500/20">
+                <h4 class="text-sm font-extrabold text-rose-700 dark:text-rose-400 flex items-center gap-2 mb-3">
+                  <i class="ri-arrow-up-circle-line text-lg"></i>
+                  <span>Fatores que Elevam o Investimento</span>
+                </h4>
+                <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                  <li><strong>Integrações Críticas:</strong> Conexão com sistemas legados, APIs sem documentação ou ERPs externos.</li>
+                  <li><strong>Lógica Financeira:</strong> Split de pagamento, checkout transparente ou emissão de NFe.</li>
+                  <li><strong>Múltiplos Níveis de Permissão:</strong> Hierarquia complexa por filial, cargo ou cliente.</li>
+                  <li><strong>Relatórios Avançados & Urgência:</strong> Cruzamento dinâmico de dados ou entrega acelerada.</li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>
@@ -1250,7 +1412,7 @@
                   <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Docker</span>
                 </div>
                 <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="prisma">
-                  <img src="assets/icons/prisma.svg" alt="Prisma ORM" class="w-8 h-8 object-contain dark:invert-0 invert" />
+                  <img src="assets/icons/prisma.svg" alt="Prisma ORM" class="w-8 h-8 object-contain dark:invert" />
                   <span class="text-[11px] font-semibold text-slate-700 dark:text-slate-300">Prisma</span>
                 </div>
                 <div class="skill-hover-card p-3 bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 rounded-xl flex flex-col items-center justify-center gap-2 cursor-pointer transition" data-tech="mysql">
@@ -1478,6 +1640,10 @@
       <i class="ri-checkbox-circle-fill text-emerald-600 dark:text-emerald-400 text-lg"></i>
       <span class="text-xs font-semibold">E-mail copiado para a área de transferência!</span>
     </div>
+
+    <!-- GSAP 3 + ScrollTrigger (Animações Cinéticas de Alta Performance) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 
     <!-- Script Unificado da Aplicação (Funciona 100% no file:/// e em produção) -->
     <script src="assets/js/app.js"></script>

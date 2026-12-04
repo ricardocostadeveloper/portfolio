@@ -380,14 +380,27 @@
     document.querySelectorAll(".filter-pill-btn").forEach((btn) => btn.classList.remove("active-pill"));
     if (btnEl) btnEl.classList.add("active-pill");
 
+    const shown = [];
     document.querySelectorAll(".project-card-item").forEach((card) => {
       const cat = card.getAttribute("data-category") || "";
       if (filterKey === "all" || cat.split(" ").includes(filterKey)) {
         card.style.display = "flex";
+        shown.push(card);
       } else {
         card.style.display = "none";
       }
     });
+
+    if (typeof window.gsap !== "undefined" && shown.length) {
+      window.gsap.fromTo(
+        shown,
+        { opacity: 0, y: 20, scale: 0.97 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.38, stagger: 0.06, ease: "power2.out", overwrite: true }
+      );
+      if (typeof window.ScrollTrigger !== "undefined") {
+        window.ScrollTrigger.refresh();
+      }
+    }
   };
 
   // ==========================================================================
@@ -659,7 +672,7 @@
       const COMMANDS = {
         help: "Comandos: <span class='text-cyan-400 font-bold'>sites</span>, <span class='text-cyan-400 font-bold'>packages</span>, <span class='text-cyan-400 font-bold'>about</span>, <span class='text-cyan-400 font-bold'>skills</span>, <span class='text-cyan-400 font-bold'>projects</span>, <span class='text-cyan-400 font-bold'>contact</span>, <span class='text-cyan-400 font-bold'>clear</span>",
         sites: "Vitrine Web: Tech Automação Brasil (techautomacaobrasil.com.br) | Álbum Digital Next.js 15 | Portal SEMAD | Landing Pages de Alta Conversão.",
-        packages: "Landing Page: R$ 1.200 | Site Institucional Completo: R$ 2.400 | E-Commerce & Sistema Sob Medida: a partir de R$ 4.500.",
+        packages: "Landing Page: R$ 800 – R$ 2.200 (4-8 dias úteis) | Site Institucional: R$ 2.500 – R$ 5.000 (15-30 dias úteis) | Sistemas Web Sob Medida: R$ 5.000 – R$ 10.000+ (30-75 dias úteis).",
         about: "<strong>Ricardo Cunha Costa</strong>: Engenheiro da Computação (FUCAPI) + Gestão da Qualidade (Martha Falcão). +8 anos unindo Sites, Fullstack e Indústria 4.0.",
         skills: "Next.js 15, TypeScript, React, Vue, Node.js, NestJS, Laravel, ESP32, WebSockets, Prisma, Docker, MySQL, PostgreSQL.",
         projects: "1. Tech Automação (E-Commerce) | 2. Álbum Next.js 15 | 3. SEMAD Portal | 4. Landing Pages | 5. PPCS Poka-Yoke | 6. Andon",
@@ -685,6 +698,340 @@
         termBody.appendChild(line);
         termBody.scrollTop = termBody.scrollHeight;
       });
+    }
+
+    // ==========================================================================
+    // 7. PRELOADER DE ENTRADA (3 SEGUNDOS COM LOGO + RICARDO COSTA)
+    // ==========================================================================
+    const preloader = document.getElementById("intro-preloader");
+    const progressFill = document.getElementById("preloader-progress-fill");
+
+    function startScrollChoreography() {
+      const prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Adiciona brilho cinético apenas aos cards sem badge sobresalente
+      document
+        .querySelectorAll("#s-projects .project-card-item, #s-testimonials article, #s-about .grid.md\\:grid-cols-12 > div")
+        .forEach(function (el) {
+          el.classList.add("kinetic-card");
+        });
+
+      // ========================================================================
+      // MODO PRO: GSAP 3 + SCROLLTRIGGER (COREOGRAFIA ELEMENTO A ELEMENTO)
+      // ========================================================================
+      if (!prefersReduced && typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
+        const gsap = window.gsap;
+        const ScrollTrigger = window.ScrollTrigger;
+        gsap.registerPlugin(ScrollTrigger);
+        document.documentElement.classList.add("gsap-ready");
+
+        // Garante recálculo exato após o body perder overflow-hidden
+        ScrollTrigger.refresh();
+
+        // 1. Entrada sequencial do Hero logo após a cortina do Preloader subir
+        const heroTl = gsap.timeline({ defaults: { ease: "power3.out" } });
+        heroTl
+          .fromTo("#s-home .lg\\:col-span-7 > div:first-child", { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, clearProps: "opacity,transform" })
+          .fromTo("#s-home h1", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55, clearProps: "opacity,transform" }, "-=0.2")
+          .fromTo("#s-home .lg\\:col-span-7 > p", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, clearProps: "opacity,transform" }, "-=0.3")
+          .fromTo("#s-home .lg\\:col-span-7 > div.flex-wrap a", { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.06, clearProps: "opacity,transform" }, "-=0.25")
+          .fromTo("#s-home .lg\\:col-span-7 .grid > div", { y: 20, scale: 0.95, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.45, stagger: 0.07, clearProps: "opacity,transform" }, "-=0.2")
+          .fromTo("#s-home .lg\\:col-span-5", { x: 28, scale: 0.97, opacity: 0 }, { x: 0, scale: 1, opacity: 1, duration: 0.6, clearProps: "opacity,transform" }, "-=0.45");
+
+        // 2. Parallax contínuo ligado ao Scroll (scrub) no Hero e Marquee
+        gsap.to("#s-home .lg\\:col-span-5", {
+          y: 42,
+          ease: "none",
+          scrollTrigger: {
+            trigger: "#s-home",
+            start: "top top",
+            end: "bottom top",
+            scrub: 0.8
+          }
+        });
+
+        gsap.to(".kinetic-marquee-wrapper", {
+          x: -36,
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".kinetic-marquee-wrapper",
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1
+          }
+        });
+
+        // 3. Cabeçalhos de todas as seções: Badge -> Título -> Subtítulo em cascata
+        gsap.utils.toArray("main section .text-center.max-w-3xl").forEach(function (header) {
+          const children = header.children;
+          if (!children.length) return;
+          gsap.fromTo(
+            children,
+            { y: 24, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.5,
+              stagger: 0.09,
+              ease: "power3.out",
+              clearProps: "opacity,transform",
+              scrollTrigger: {
+                trigger: header,
+                start: "top 95%",
+                once: true
+              }
+            }
+          );
+        });
+
+        // 4. Etapa Sites & Projetos: Filtros + Cards visíveis
+        gsap.fromTo(
+          "#s-projects .filter-pill-btn",
+          { y: 14, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.4,
+            stagger: 0.05,
+            ease: "power2.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "#s-projects .filter-pill-btn",
+              start: "top 95%",
+              once: true
+            }
+          }
+        );
+
+        const visibleProjectCards = Array.from(document.querySelectorAll("#s-projects .project-card-item")).filter(
+          function (c) { return c.style.display !== "none"; }
+        );
+        if (visibleProjectCards.length) {
+          gsap.fromTo(
+            visibleProjectCards,
+            { y: 36, scale: 0.96, opacity: 0 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              duration: 0.55,
+              stagger: 0.08,
+              ease: "power3.out",
+              clearProps: "opacity,transform",
+              scrollTrigger: {
+                trigger: "#s-projects .grid",
+                start: "top 95%",
+                once: true
+              }
+            }
+          );
+        }
+
+        // 5. Etapa Aba de Serviços: Abas à esquerda + Painel à direita + Entregáveis
+        const srvTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#s-services .grid",
+            start: "top 95%",
+            once: true
+          }
+        });
+        srvTl
+          .fromTo("#s-services .service-tab-btn", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 0.06, ease: "power3.out", clearProps: "opacity,transform" })
+          .fromTo("#s-services .lg\\:col-span-8", { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out", clearProps: "opacity,transform" }, "-=0.3")
+          .fromTo("#srv-deliverables > div", { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, stagger: 0.05, ease: "power2.out", clearProps: "opacity,transform" }, "-=0.25");
+
+        // 6. Etapa Pacotes & Matriz Comparativa: Cards -> Linhas da Matriz -> Fatores de Preço
+        gsap.fromTo(
+          "#s-packages .grid.lg\\:grid-cols-3 > div",
+          { y: 40, scale: 0.96, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.09,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "#s-packages .grid.lg\\:grid-cols-3",
+              start: "top 95%",
+              once: true
+            }
+          }
+        );
+
+        const matrixTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#s-packages .mt-14",
+            start: "top 95%",
+            once: true
+          }
+        });
+        matrixTl
+          .fromTo("#s-packages .mt-14", { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, ease: "power3.out", clearProps: "opacity,transform" })
+          .fromTo("#s-packages tbody tr", { x: -16, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, stagger: 0.04, ease: "power2.out", clearProps: "opacity,transform" }, "-=0.25")
+          .fromTo("#s-packages .mt-8 > div", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.4, stagger: 0.1, ease: "power2.out", clearProps: "opacity,transform" }, "-=0.2");
+
+        // 7. Etapa Feedback dos Clientes
+        gsap.fromTo(
+          "#s-testimonials article",
+          { y: 34, scale: 0.96, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.09,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "#s-testimonials .grid",
+              start: "top 95%",
+              once: true
+            }
+          }
+        );
+
+        // 8. Etapa Experiência
+        const expTl = gsap.timeline({
+          scrollTrigger: {
+            trigger: "#s-experience .grid",
+            start: "top 95%",
+            once: true
+          }
+        });
+        expTl
+          .fromTo("#s-experience .company-tab-btn", { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, stagger: 0.07, ease: "power3.out", clearProps: "opacity,transform" })
+          .fromTo("#s-experience .lg\\:col-span-8", { x: 24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.5, ease: "power3.out", clearProps: "opacity,transform" }, "-=0.28");
+
+        // 9. Etapa Tecnologias: Categorias
+        gsap.fromTo(
+          "#s-skills .grid.lg\\:grid-cols-4 > div",
+          { y: 30, scale: 0.96, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.5,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "#s-skills .grid.lg\\:grid-cols-4",
+              start: "top 95%",
+              once: true
+            }
+          }
+        );
+
+        // 10. Etapa Quem Somos (Bento Grid) + Contato Final
+        gsap.fromTo(
+          "#s-about .grid.md\\:grid-cols-12 > div",
+          { y: 34, scale: 0.97, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.55,
+            stagger: 0.08,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "#s-about .grid.md\\:grid-cols-12",
+              start: "top 95%",
+              once: true
+            }
+          }
+        );
+
+        gsap.fromTo(
+          "#s-contact .max-w-5xl > div",
+          { y: 30, scale: 0.96, opacity: 0 },
+          {
+            y: 0,
+            scale: 1,
+            opacity: 1,
+            duration: 0.6,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: "#s-contact",
+              start: "top 95%",
+              once: true
+            }
+          }
+        );
+
+        return;
+      }
+
+      // ========================================================================
+      // FALLBACK OFFLINE: INTERSECTION OBSERVER
+      // ========================================================================
+      const revealGroups = [
+        { selector: "main section .text-center.max-w-3xl", type: "up", step: 0 },
+        { selector: "#s-projects .project-card-item", type: "scale", step: 110 },
+        { selector: "#s-services .grid", type: "up", step: 0 },
+        { selector: "#s-packages .grid.lg\\:grid-cols-3 > div", type: "scale", step: 130 },
+        { selector: "#s-packages .mt-14", type: "up", step: 120 },
+        { selector: "#s-testimonials article", type: "up", step: 120 },
+        { selector: "#s-experience .grid", type: "up", step: 0 },
+        { selector: "#s-skills .grid.lg\\:grid-cols-4 > div", type: "scale", step: 100 },
+        { selector: "#s-about .grid.md\\:grid-cols-12 > div", type: "up", step: 110 },
+        { selector: "#s-contact .max-w-5xl > div", type: "scale", step: 0 }
+      ];
+
+      revealGroups.forEach(function (group) {
+        document.querySelectorAll(group.selector).forEach(function (el, idx) {
+          if (!el.hasAttribute("data-reveal")) {
+            el.setAttribute("data-reveal", group.type);
+          }
+          if (group.step > 0) {
+            el.style.setProperty("--reveal-delay", Math.min(idx * group.step, 450) + "ms");
+          }
+        });
+      });
+
+      const targets = document.querySelectorAll("[data-reveal]");
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: "0px 0px -36px 0px" }
+        );
+        targets.forEach(function (el) {
+          observer.observe(el);
+        });
+      } else {
+        targets.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+    }
+
+    if (preloader) {
+      requestAnimationFrame(function () {
+        if (progressFill) progressFill.style.width = "100%";
+      });
+
+      setTimeout(function () {
+        preloader.classList.add("preloader-exit");
+        document.body.classList.remove("overflow-hidden");
+        startScrollChoreography();
+      }, 2900);
+
+      setTimeout(function () {
+        if (preloader.parentNode) preloader.parentNode.removeChild(preloader);
+      }, 3800);
+    } else {
+      document.body.classList.remove("overflow-hidden");
+      startScrollChoreography();
     }
   });
 })();
